@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cabinet Médical Cardio – Dr Chakroune Fycele</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  /* Fallback fonts for offline use */
+  body { font-family: 'Source Sans 3', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  .splash-title, .sec-title, .modal-title, .login-title { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+</style>
+<style>
+  :root {
+    --primary: #2c3e50;
+    --primary-light: #34495e;
+    --accent: #c0392b;
+    --accent-soft: #e74c3c;
+    --bg: #f4f4f2;
+    --surface: #ffffff;
+    --surface2: #f8f8f6;
+    --border: #d8d8d4;
+    --text: #1a1a1a;
+    --text2: #4a4a4a;
+    --text3: #7a7a7a;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --radius: 8px;
+    --success: #27ae60;
+    --warning: #e67e22;
+    --danger: #c0392b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ===== SPLASH SCREEN ===== */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 50%, #1a252f 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease;
+  }
+  #splash.fade-out { opacity: 0; pointer-events: none; }
+  .splash-cross {
+    width: 100px; height: 100px; position: relative; margin-bottom: 2rem;
+    animation: pulse-cross 1s ease-in-out infinite alternate;
+  }
+  .splash-cross::before, .splash-cross::after {
+    content: ''; position: absolute; background: #c0392b; border-radius: 4px;
+  }
+  .splash-cross::before { width: 28px; height: 100%; left: 50%; transform: translateX(-50%); }
+  .splash-cross::after { width: 100%; height: 28px; top: 50%; transform: translateY(-50%); }
+  @keyframes pulse-cross {
+    from { transform: scale(0.95); filter: drop-shadow(0 0 8px rgba(192,57,43,0.4)); }
+    to   { transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(192,57,43,0.8)); }
+  }
+  .splash-heart {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-size: 2rem; animation: heartbeat 0.8s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: translate(-50%,-50%) scale(1); }
+    50%      { transform: translate(-50%,-50%) scale(1.2); }
+  }
+  .splash-title {
+    font-family: 'Playfair Display', serif;
+    color: #ffffff; text-align: center; line-height: 1.4;
+  }
+  .splash-title .ar { font-size: 1.3rem; color: #ecf0f1; margin-bottom: 0.5rem; direction: rtl; }
+  .splash-title .main { font-size: 2rem; font-weight: 700; color: #fff; }
+  .splash-title .dr { font-size: 1.1rem; color: #bdc3c7; margin-top: 0.3rem; font-weight: 400; }
+  .splash-ecg {
+    margin-top: 2rem; width: 300px; height: 40px; overflow: hidden;
+  }
+  .splash-ecg svg line, .splash-ecg svg polyline {
+    stroke: #e74c3c; stroke-width: 2; fill: none;
+    stroke-dasharray: 400; stroke-dashoffset: 400;
+    animation: draw-ecg 2s linear infinite;
+  }
+  @keyframes draw-ecg { to { stroke-dashoffset: -400; } }
+
+  /* ===== LOGIN ===== */
+  #login-screen {
+    position: fixed; inset: 0; z-index: 999;
+    background: var(--bg); display: flex; align-items: center; justify-content: center;
+  }
+  .login-card {
+    background: var(--surface); border-radius: 16px; padding: 3rem 2.5rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12); width: 380px; text-align: center;
+  }
+  .login-logo { font-size: 3rem; margin-bottom: 1rem; }
+  .login-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--primary); margin-bottom: 0.3rem; }
+  .login-sub { font-size: 0.85rem; color: var(--text3); margin-bottom: 2rem; }
+  .login-card input {
+    width: 100%; padding: 0.7rem 1rem; border: 1.5px solid var(--border);
+    border-radius: var(--radius); font-size: 0.95rem; margin-bottom: 1rem;
+    font-family: inherit; outline: none; transition: border 0.2s;
+  }
+  .login-card input:focus { border-color: var(--primary); }
+  .btn-primary {
+    background: var(--primary); color: #fff; border: none; padding: 0.75rem 2rem;
+    border-radius: var(--radius); cursor: pointer; font-size: 0.95rem;
+    font-family: inherit; font-weight: 500; width: 100%; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--primary-light); }
+  .login-lang { margin-top: 1.5rem; font-size: 0.8rem; color: var(--text3); }
+
+  /* ===== LAYOUT ===== */
+  #app { display: none; }
+  .app-header {
+    background: var(--primary); color: #fff; padding: 0 1.5rem;
+    height: 60px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .header-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; display: flex; align-items: center; gap: 0.75rem; }
+  .header-brand .cross { color: var(--accent-soft); font-size: 1.3rem; }
+  .header-actions { display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; }
+  .header-actions button {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; padding: 0.35rem 0.9rem; border-radius: 20px; cursor: pointer;
+    font-size: 0.8rem; font-family: inherit; transition: background 0.2s;
+  }
+  .header-actions button:hover { background: rgba(255,255,255,0.22); }
+
+  .app-body { display: flex; min-height: calc(100vh - 60px); }
+
+  /* ===== SIDEBAR NAV ===== */
+  .sidebar {
+    width: 220px; background: var(--surface); border-right: 1px solid var(--border);
+    padding: 1.5rem 0; flex-shrink: 0; position: sticky; top: 60px;
+    height: calc(100vh - 60px); overflow-y: auto;
+  }
+  .nav-section { margin-bottom: 0.5rem; }
+  .nav-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text3); padding: 0 1.25rem 0.5rem; margin-top: 1rem; }
+  .nav-item {
+    display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 1.25rem;
+    cursor: pointer; font-size: 0.9rem; color: var(--text2); border-left: 3px solid transparent;
+    transition: all 0.15s; user-select: none;
+  }
+  .nav-item:hover { background: var(--bg); color: var(--text); }
+  .nav-item.active { background: #eef1f5; color: var(--primary); border-left-color: var(--primary); font-weight: 600; }
+  .nav-icon { width: 20px; text-align: center; font-size: 1rem; }
+
+  /* ===== CONTENT ===== */
+  .content { flex: 1; padding: 1.5rem; overflow: hidden; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== DASHBOARD ===== */
+  .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .dash-card {
+    background: var(--surface); border-radius: var(--radius); padding: 1.25rem;
+    border: 1px solid var(--border); text-align: center;
+    border-top: 3px solid var(--primary);
+  }
+  .dash-num { font-size: 2rem; font-weight: 700; color: var(--primary); font-family: 'Playfair Display', serif; }
+  .dash-lbl { font-size: 0.8rem; color: var(--text3); margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .dash-card.red { border-top-color: var(--danger); }
+  .dash-card.red .dash-num { color: var(--danger); }
+  .dash-card.green { border-top-color: var(--success); }
+  .dash-card.green .dash-num { color: var(--success); }
+  .dash-card.orange { border-top-color: var(--warning); }
+  .dash-card.orange .dash-num { color: var(--warning); }
+
+  /* ===== SECTION HEADER ===== */
+  .sec-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .sec-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--primary); }
+  .sec-title small { font-family: 'Source Sans 3', sans-serif; font-size: 0.8rem; font-weight: 400; color: var(--text3); margin-left: 0.5rem; direction: rtl; }
+
+  /* ===== FORM ===== */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-grid .full { grid-column: 1/-1; }
+  .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+  .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--text2); }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 0.55rem 0.85rem; border: 1.5px solid var(--border);
+    border-radius: var(--radius); font-size: 0.88rem; font-family: inherit;
+    background: var(--surface); color: var(--text); outline: none; transition: border 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+  .form-group textarea { resize: vertical; min-height: 70px; }
+  .form-group select { cursor: pointer; }
+  .form-section-title {
+    grid-column: 1/-1; background: var(--primary); color: #fff;
+    padding: 0.5rem 1rem; border-radius: var(--radius); font-size: 0.85rem;
+    font-weight: 600; margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .form-actions { display: flex; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.6rem 1.4rem; border-radius: var(--radius); border: none;
+    cursor: pointer; font-size: 0.88rem; font-family: inherit; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;
+  }
+  .btn-blue { background: var(--primary); color: #fff; }
+  .btn-blue:hover { background: var(--primary-light); }
+  .btn-red { background: var(--danger); color: #fff; }
+  .btn-red:hover { background: #a93226; }
+  .btn-green { background: var(--success); color: #fff; }
+  .btn-green:hover { background: #219a52; }
+  .btn-gray { background: #e0e0dc; color: var(--text2); }
+  .btn-gray:hover { background: #d0d0cc; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+  .btn-outline:hover { background: var(--primary); color: #fff; }
+
+  /* ===== SEARCH BAR ===== */
+  .search-bar {
+    display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+  }
+  .search-bar input, .search-bar select {
+    padding: 0.45rem 0.75rem; border: 1.5px solid var(--border); border-radius: var(--radius);
+    font-size: 0.85rem; font-family: inherit; outline: none;
+    flex: 1; min-width: 120px;
+  }
+  .search-bar input:focus, .search-bar select:focus { border-color: var(--primary); }
+
+  /* ===== TABLE ===== */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  thead th {
+    background: var(--primary); color: #fff; padding: 0.75rem 0.9rem;
+    text-align: left; font-weight: 600; white-space: nowrap;
+  }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #f0f2f5; }
+  tbody td { padding: 0.65rem 0.9rem; vertical-align: middle; }
+  .badge {
+    display: inline-block; padding: 0.2rem 0.6rem; border-radius: 20px;
+    font-size: 0.72rem; font-weight: 600;
+  }
+  .badge-m { background: #d6eaf8; color: #1a5276; }
+  .badge-f { background: #fde8f0; color: #922b5b; }
+  .badge-ok { background: #d5f5e3; color: #1e8449; }
+  .action-btn {
+    padding: 0.3rem 0.7rem; border: none; border-radius: 4px; cursor: pointer;
+    font-size: 0.78rem; font-family: inherit; font-weight: 500; transition: all 0.15s;
+  }
+  .action-btn.edit { background: #eaf2fb; color: #1a5276; }
+  .action-btn.edit:hover { background: #1a5276; color: #fff; }
+  .action-btn.del { background: #fde8e8; color: var(--danger); }
+  .action-btn.del:hover { background: var(--danger); color: #fff; }
+  .empty-state { text-align: center; padding: 3rem; color: var(--text3); }
+  .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+    z-index: 500; display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.hidden { display: none; }
+  .modal {
+    background: var(--surface); border-radius: 12px; width: 100%; max-width: 760px;
+    max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .modal-header {
+    background: var(--primary); color: #fff; padding: 1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-radius: 12px 12px 0 0; position: sticky; top: 0;
+  }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+  .modal-close {
+    background: rgba(255,255,255,0.15); border: none; color: #fff;
+    width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-body { padding: 1.5rem; }
+
+  /* ===== PRINT CARD ===== */
+  .print-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 1.25rem; margin-bottom: 1.5rem;
+  }
+  .print-card-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+  }
+  .patient-avatar {
+    width: 56px; height: 56px; border-radius: 50%; background: var(--primary);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.1rem; flex-shrink: 0;
+  }
+  .info-grid { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; font-size: 0.87rem; }
+  .info-grid .lbl { color: var(--text3); font-weight: 600; white-space: nowrap; }
+
+  /* ===== TOAST ===== */
+  #toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9000; display: flex; flex-direction: column; gap: 0.5rem; }
+  .toast {
+    background: var(--primary); color: #fff; padding: 0.75rem 1.25rem;
+    border-radius: var(--radius); font-size: 0.88rem; min-width: 200px;
+    box-shadow: var(--shadow); animation: slideIn 0.3s ease; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .toast.success { background: var(--success); }
+  .toast.error { background: var(--danger); }
+  @keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  /* ===== PARAM ===== */
+  .param-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.5rem; margin-bottom: 1rem; max-width: 500px;
+  }
+  .param-title { font-weight: 600; color: var(--primary); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+
+  /* ===== ABOUT ===== */
+  .about-hero {
+    text-align: center; padding: 3rem 1rem;
+    background: linear-gradient(135deg, #1a252f, #2c3e50);
+    border-radius: 12px; color: #fff; margin-bottom: 1.5rem;
+  }
+  .about-cross { font-size: 4rem; color: var(--accent-soft); margin-bottom: 1rem; animation: pulse-cross 1.5s ease-in-out infinite alternate; display: inline-block; position: relative; }
+  .rdv-badge { display: inline-block; padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+  .rdv-badge.confirmed { background: #d5f5e3; color: #1e8449; }
+  .rdv-badge.pending { background: #fef9c3; color: #7d6608; }
+  .rdv-badge.cancelled { background: #fde8e8; color: var(--danger); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 680px) {
+    .sidebar { width: 60px; }
+    .nav-item span, .nav-label { display: none; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-grid .full { grid-column: 1; }
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body * { visibility: hidden; }
+    #print-zone, #print-zone * { visibility: visible; }
+    #print-zone { position: fixed; inset: 0; background: #fff; padding: 0; margin: 0; z-index: 99999; overflow: visible; display: block !important; }
+    .no-print { display: none !important; }
+  }
+  #print-zone { display: none; }
+  .ordo-line { display: flex; gap: 0.5rem; margin-bottom: 0.4rem; align-items: flex-start; }
+  .ordo-line input, .ordo-line textarea { flex: 1; padding: 0.42rem 0.7rem; border: 1.5px solid var(--border); border-radius: var(--radius); font-size: 0.88rem; font-family: inherit; outline: none; }
+  .ordo-line input:focus, .ordo-line textarea:focus { border-color: var(--primary); }
+  .ordo-num { min-width: 26px; height: 26px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; margin-top: 5px; flex-shrink: 0; }
+  .btn-del-ordo { padding: 0.35rem 0.6rem; background: #fde8e8; color: var(--danger); border: none; border-radius: 4px; cursor: pointer; font-size: 0.8rem; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-cross">
+    <div class="splash-heart">♥</div>
+  </div>
+  <div class="splash-title">
+    <div class="ar">عيادة القلب والأوعية الدموية</div>
+    <div class="main">Cabinet Médical Cardio</div>
+    <div class="dr">Dr Chakroune Fycele</div>
+  </div>
+  <div class="splash-ecg">
+    <svg viewBox="0 0 300 40" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="0,20 30,20 45,20 50,5 55,35 60,20 75,20 90,20 105,20 110,10 115,30 120,20 135,20 150,20 165,20 170,5 175,35 180,20 195,20 210,20 225,20 230,10 235,30 240,20 255,20 270,20 285,20 300,20" />
+    </svg>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">✚</div>
+    <div class="login-title">Cabinet Cardio</div>
+    <div class="login-sub">Dr Chakroune Fycele — Connexion sécurisée<br><span style="direction:rtl;display:block;margin-top:3px;">دخول آمن – عيادة القلب</span></div>
+    <input type="password" id="login-input" placeholder="Mot de passe / كلمة المرور" onkeydown="if(event.key==='Enter')doLogin()" autocomplete="off"/>
+    <button class="btn-primary" onclick="doLogin()">🔐 Se connecter / دخول</button>
+    <div class="login-lang" id="login-msg" style="color:var(--danger);display:none;">Mot de passe incorrect / كلمة المرور خاطئة</div>
+    <div class="login-lang">Version 1.0 — Sécurisé par mot de passe</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header class="app-header">
+    <div class="header-brand">
+      <span class="cross">✚</span>
+      <span>Cabinet Cardio — Dr Chakroune Fycele</span>
+    </div>
+    <div class="header-actions">
+      <span id="hdr-date" style="color:#bdc3c7;font-size:0.8rem;"></span>
+      <button onclick="showPage('parametres')">⚙ Paramètres</button>
+      <button onclick="logout()">⬤ Déconnexion</button>
+    </div>
+  </header>
+  <div class="app-body">
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <div class="nav-label">Navigation</div>
+      <div class="nav-item active" onclick="showPage('dashboard')" data-page="dashboard">
+        <span class="nav-icon">📊</span><span>Tableau de bord</span>
+      </div>
+      <div class="nav-label">Gestion</div>
+      <div class="nav-item" onclick="showPage('patients')" data-page="patients">
+        <span class="nav-icon">🧑‍⚕️</span><span>Patients</span>
+      </div>
+      <div class="nav-item" onclick="showPage('consultations')" data-page="consultations">
+        <span class="nav-icon">📋</span><span>Consultations</span>
+      </div>
+      <div class="nav-item" onclick="showPage('rendezvous')" data-page="rendezvous">
+        <span class="nav-icon">📅</span><span>Rendez-vous</span>
+      </div>
+      <div class="nav-item" onclick="showPage('ordonnances')" data-page="ordonnances">
+        <span class="nav-icon">📝</span><span>Ordonnances</span>
+      </div>
+      <div class="nav-label">Système</div>
+      <div class="nav-item" onclick="showPage('sauvegarde')" data-page="sauvegarde">
+        <span class="nav-icon">💾</span><span>Sauvegarde</span>
+      </div>
+      <div class="nav-item" onclick="showPage('parametres')" data-page="parametres">
+        <span class="nav-icon">⚙</span><span>Paramètres</span>
+      </div>
+      <div class="nav-item" onclick="showPage('apropos')" data-page="apropos">
+        <span class="nav-icon">ℹ</span><span>À propos</span>
+      </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="sec-header">
+          <div class="sec-title">Tableau de bord <small>لوحة القيادة</small></div>
+          <span id="dash-datetime" style="font-size:0.85rem;color:var(--text3);"></span>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-card"><div class="dash-num" id="d-patients">0</div><div class="dash-lbl">Patients Total</div></div>
+          <div class="dash-card red"><div class="dash-num" id="d-rdv-today">0</div><div class="dash-lbl">RDV Aujourd'hui</div></div>
+          <div class="dash-card green"><div class="dash-num" id="d-consult">0</div><div class="dash-lbl">Consultations</div></div>
+          <div class="dash-card orange"><div class="dash-num" id="d-rdv-total">0</div><div class="dash-lbl">RDV Total</div></div>
+          <div class="dash-card"><div class="dash-num" id="d-male">0</div><div class="dash-lbl">Hommes</div></div>
+          <div class="dash-card red"><div class="dash-num" id="d-female">0</div><div class="dash-lbl">Femmes</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="print-card">
+            <div style="font-weight:600;color:var(--primary);margin-bottom:0.75rem;">📋 Derniers patients</div>
+            <div id="dash-recent-patients"><div style="color:var(--text3);font-size:0.85rem;">Aucun patient enregistré</div></div>
+          </div>
+          <div class="print-card">
+            <div style="font-weight:600;color:var(--primary);margin-bottom:0.75rem;">📅 Prochains rendez-vous</div>
+            <div id="dash-next-rdv"><div style="color:var(--text3);font-size:0.85rem;">Aucun rendez-vous</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATIENTS -->
+      <div class="page" id="page-patients">
+        <div class="sec-header">
+          <div class="sec-title">Patients <small>المرضى</small></div>
+          <button class="btn btn-blue" onclick="openPatientModal()">➕ Nouveau patient</button>
+        </div>
+        <!-- SEARCH -->
+        <div class="search-bar">
+          <input type="text" id="s-nom" placeholder="🔍 Nom / Prénom" oninput="filterPatients()"/>
+          <input type="number" id="s-age" placeholder="Âge" style="max-width:80px;" oninput="filterPatients()"/>
+          <input type="date" id="s-ddn" oninput="filterPatients()" title="Date de naissance"/>
+          <select onchange="filterPatients()" id="s-sexe">
+            <option value="">Sexe (tous)</option>
+            <option value="Féminin">Féminin</option>
+            <option value="Masculin">Masculin</option>
+          </select>
+          <button class="btn btn-gray" onclick="resetSearch()">✕ Réinitialiser</button>
+          <button class="btn btn-green" onclick="printAllPatients()">🖨 Imprimer tous les patients</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Nom Prénom</th><th>DDN / Âge</th><th>Tél</th>
+                <th>Sexe</th><th>Situation</th><th>Profession</th><th>Assuré</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="patients-tbody"></tbody>
+          </table>
+        </div>
+        <div id="patients-empty" class="empty-state" style="display:none;">
+          <div class="icon">🧑‍⚕️</div>
+          <div>Aucun patient trouvé</div>
+        </div>
+        <div style="margin-top:0.75rem;font-size:0.82rem;color:var(--text3);" id="patient-count"></div>
+      </div>
+
+      <!-- CONSULTATIONS -->
+      <div class="page" id="page-consultations">
+        <div class="sec-header">
+          <div class="sec-title">Consultations <small>الاستشارات</small></div>
+          <button class="btn btn-blue" onclick="openConsultModal()">➕ Nouvelle consultation</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Patient</th><th>Date</th><th>Motif</th><th>TA</th><th>FC</th><th>Poids</th><th>Ordonnance</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="consult-tbody"></tbody>
+          </table>
+        </div>
+        <div id="consult-empty" class="empty-state" style="display:none;">
+          <div class="icon">📋</div><div>Aucune consultation enregistrée</div>
+        </div>
+      </div>
+
+      <!-- RDV -->
+      <div class="page" id="page-rendezvous">
+        <div class="sec-header">
+          <div class="sec-title">Rendez-vous <small>المواعيد</small></div>
+          <button class="btn btn-blue" onclick="openRdvModal()">➕ Nouveau RDV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Patient</th><th>Date</th><th>Heure</th><th>Motif</th><th>Statut</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="rdv-tbody"></tbody>
+          </table>
+        </div>
+        <div id="rdv-empty" class="empty-state" style="display:none;">
+          <div class="icon">📅</div><div>Aucun rendez-vous</div>
+        </div>
+      </div>
+
+      <!-- ORDONNANCES PAGE -->
+      <div class="page" id="page-ordonnances">
+        <div class="sec-header">
+          <div class="sec-title">Ordonnances <small>وصفات طبية</small></div>
+          <div style="display:flex;gap:0.75rem;">
+            <select id="ordo-filter-pat" onchange="filterOrdoHistory()" style="padding:0.45rem 0.75rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:0.85rem;font-family:inherit;outline:none;">
+              <option value="">Tous les patients</option>
+            </select>
+            <button class="btn btn-blue" onclick="openOrdonnanceFromPage()">📝 Nouvelle ordonnance</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Patient</th><th>Âge</th><th>Date</th><th>Diagnostic</th>
+                <th>Nb médicaments</th><th>Prochain RDV</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordo-history-tbody"></tbody>
+          </table>
+        </div>
+        <div id="ordo-history-empty" class="empty-state" style="display:none;">
+          <div class="icon">📝</div>
+          <div>Aucune ordonnance enregistrée</div>
+          <div style="margin-top:0.5rem;font-size:0.85rem;color:var(--text3);">Créez une ordonnance depuis la fiche patient ou le bouton ci-dessus</div>
+        </div>
+      </div>
+
+      <!-- SAUVEGARDE -->
+      <div class="page" id="page-sauvegarde">
+        <div class="sec-header"><div class="sec-title">Sauvegarde <small>النسخ الاحتياطي</small></div></div>
+        <div class="param-card">
+          <div class="param-title">💾 Exporter les données</div>
+          <p style="font-size:0.88rem;color:var(--text2);margin-bottom:1rem;">Téléchargez une copie complète de toutes vos données (patients, consultations, rendez-vous) au format JSON.</p>
+          <button class="btn btn-blue" onclick="exportData()">⬇ Exporter (JSON)</button>
+        </div>
+        <div class="param-card">
+          <div class="param-title">📤 Importer des données</div>
+          <p style="font-size:0.88rem;color:var(--text2);margin-bottom:1rem;">Restaurez vos données depuis un fichier JSON exporté précédemment. <strong>Attention : cela remplacera toutes les données actuelles.</strong></p>
+          <input type="file" id="import-file" accept=".json" style="margin-bottom:0.75rem;font-size:0.85rem;"/>
+          <br/>
+          <button class="btn btn-red" onclick="importData()">⬆ Importer (écraser)</button>
+        </div>
+        <div class="param-card">
+          <div class="param-title" style="color:var(--danger);">⚠ Zone de danger</div>
+          <p style="font-size:0.88rem;color:var(--text2);margin-bottom:1rem;">Supprimer toutes les données de l'application. Cette action est irréversible.</p>
+          <button class="btn btn-red" onclick="clearAllData()">🗑 Effacer toutes les données</button>
+        </div>
+      </div>
+
+      <!-- PARAMETRES -->
+      <div class="page" id="page-parametres">
+        <div class="sec-header"><div class="sec-title">Paramètres <small>الإعدادات</small></div></div>
+        <div class="param-card">
+          <div class="param-title">🔐 Changer le mot de passe</div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label>Ancien mot de passe</label>
+            <input type="password" id="pw-old" placeholder="Ancien mot de passe"/>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label>Nouveau mot de passe</label>
+            <input type="password" id="pw-new" placeholder="Nouveau mot de passe"/>
+          </div>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label>Confirmer le nouveau mot de passe</label>
+            <input type="password" id="pw-confirm" placeholder="Confirmer"/>
+          </div>
+          <button class="btn btn-blue" onclick="changePassword()">💾 Enregistrer le mot de passe</button>
+        </div>
+        <div class="param-card">
+          <div class="param-title">🏥 Informations du cabinet</div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label>Nom du médecin</label>
+            <input type="text" id="set-doc" value="Dr Chakroune Fycele"/>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label>Adresse</label>
+            <input type="text" id="set-addr" placeholder="Adresse du cabinet"/>
+          </div>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label>Téléphone</label>
+            <input type="text" id="set-tel" placeholder="Téléphone du cabinet"/>
+          </div>
+          <button class="btn btn-blue" onclick="saveCabinetInfo()">💾 Enregistrer</button>
+        </div>
+      </div>
+
+      <!-- A PROPOS -->
+      <div class="page" id="page-apropos">
+        <div class="sec-header"><div class="sec-title">À propos <small>حول التطبيق</small></div></div>
+        <div class="about-hero">
+          <div class="about-cross">✚</div>
+          <h1 style="font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:0.5rem;">Cabinet Médical Cardio</h1>
+          <h2 style="font-size:1.1rem;font-weight:400;color:#bdc3c7;margin-bottom:0.5rem;">Dr Chakroune Fycele</h2>
+          <div style="font-size:0.9rem;color:#95a5a6;direction:rtl;">عيادة القلب والأوعية الدموية</div>
+        </div>
+        <div class="print-card">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:0.88rem;">
+            <div><strong>Version :</strong> 1.0.0</div>
+            <div><strong>Base de données :</strong> IndexedDB (locale)</div>
+            <div><strong>Langue :</strong> Français / العربية</div>
+            <div><strong>Sécurité :</strong> Mot de passe chiffré</div>
+            <div><strong>Spécialité :</strong> Cardiologie</div>
+            <div><strong>Plateforme :</strong> Web — Hors ligne possible</div>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;"/>
+          <p style="font-size:0.85rem;color:var(--text3);text-align:center;">
+            Système de gestion médicale — Toutes les données restent sur votre appareil.<br/>
+            نظام إدارة طبية — جميع البيانات محفوظة على جهازك.
+          </p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- MODAL PATIENT -->
+<div class="modal-overlay hidden" id="modal-patient">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-patient-title">Nouveau Patient</span>
+      <button class="modal-close" onclick="closeModal('modal-patient')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-section-title">👤 Identité — الهوية</div>
+        <div class="form-group">
+          <label>Nom *</label>
+          <input type="text" id="p-nom" placeholder="Nom de famille"/>
+        </div>
+        <div class="form-group">
+          <label>Prénom *</label>
+          <input type="text" id="p-prenom" placeholder="Prénom"/>
+        </div>
+        <div class="form-group">
+          <label>Date de naissance *</label>
+          <input type="date" id="p-ddn"/>
+        </div>
+        <div class="form-group">
+          <label>Téléphone (00-00-00-00-00)</label>
+          <input type="tel" id="p-tel" placeholder="00-00-00-00-00" maxlength="14"
+            oninput="this.value=this.value.replace(/\D/g,'').replace(/(\d{2})(?=\d)/g,'$1-').substring(0,14)"/>
+        </div>
+        <div class="form-group">
+          <label>Sexe *</label>
+          <select id="p-sexe">
+            <option value="">-- Sélectionner --</option>
+            <option>Féminin</option>
+            <option>Masculin</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Situation familiale</label>
+          <select id="p-situation">
+            <option value="">-- Sélectionner --</option>
+            <option>Marié(e)</option>
+            <option>Célibataire</option>
+            <option>Divorcé(e)</option>
+            <option>Veuf/Veuve</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Profession</label>
+          <input type="text" id="p-profession" placeholder="Profession"/>
+        </div>
+        <div class="form-group">
+          <label>Assuré(e)</label>
+          <select id="p-assure">
+            <option value="">-- Sélectionner --</option>
+            <option value="Oui">Oui — نعم</option>
+            <option value="Non">Non — لا</option>
+            <option value="CNAS">CNAS</option>
+            <option value="CASNOS">CASNOS</option>
+            <option value="Militaire">Militaire</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Médecin traitant</label>
+          <input type="text" id="p-medecin" placeholder="Nom du médecin traitant"/>
+        </div>
+
+        <div class="form-section-title">🏥 Antécédents — السوابق المرضية</div>
+        <div class="form-group full">
+          <label>Antécédents personnels</label>
+          <textarea id="p-ant-perso" placeholder="HTA, diabète, dyslipidémie..."></textarea>
+        </div>
+        <div class="form-group full">
+          <label>Antécédents chirurgicaux</label>
+          <textarea id="p-ant-chir" placeholder="Opérations, interventions..."></textarea>
+        </div>
+        <div class="form-group full">
+          <label>Antécédents familiaux</label>
+          <textarea id="p-ant-fam" placeholder="Maladies héréditaires, cardiopathies familiales..."></textarea>
+        </div>
+        <div class="form-group full">
+          <label>Autres informations</label>
+          <textarea id="p-autres" placeholder="Allergies, traitements en cours, remarques..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-blue" onclick="savePatient()">💾 Enregistrer</button>
+        <button class="btn btn-gray" onclick="closeModal('modal-patient')">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONSULTATION 5 PAGES -->
+<div class="modal-overlay hidden" id="modal-consult">
+  <div class="modal" style="max-width:900px;">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-consult-title">Nouvelle Consultation</span>
+      <button class="modal-close" onclick="closeModal('modal-consult')">✕</button>
+    </div>
+    <div class="modal-body" style="padding:0;">
+
+      <!-- PATIENT INFO BAR -->
+      <div id="c-patient-bar" style="background:#eef2f7;border-bottom:1px solid var(--border);padding:0.75rem 1.5rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:0.75rem;align-items:end;">
+        <div class="form-group" style="margin:0;">
+          <label style="font-size:0.78rem;font-weight:700;color:var(--primary);">Patient *</label>
+          <select id="c-patient" onchange="onPatientSelect()" style="font-size:0.88rem;padding:0.45rem 0.7rem;border:1.5px solid var(--border);border-radius:var(--radius);font-family:inherit;outline:none;background:#fff;">
+            <option value="">-- Sélectionner un patient --</option>
+          </select>
+        </div>
+        <div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;">Nom</div>
+          <div id="c-info-nom" style="font-size:0.9rem;font-weight:600;color:var(--primary);">—</div>
+        </div>
+        <div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;">Prénom</div>
+          <div id="c-info-prenom" style="font-size:0.9rem;font-weight:600;">—</div>
+        </div>
+        <div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;">Âge</div>
+          <div id="c-info-age" style="font-size:0.9rem;font-weight:600;color:var(--accent);">—</div>
+        </div>
+        <div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;">Sexe</div>
+          <div id="c-info-sexe" style="font-size:0.9rem;font-weight:600;">—</div>
+        </div>
+      </div>
+
+      <!-- DATE + MOTIF -->
+      <div style="background:#f8f9fb;border-bottom:1px solid var(--border);padding:0.6rem 1.5rem;display:flex;gap:1.5rem;align-items:center;">
+        <div class="form-group" style="margin:0;flex-direction:row;align-items:center;gap:0.5rem;">
+          <label style="font-size:0.82rem;font-weight:700;color:var(--text2);white-space:nowrap;">Date consultation *</label>
+          <input type="date" id="c-date" style="padding:0.38rem 0.7rem;border:1.5px solid var(--border);border-radius:var(--radius);font-family:inherit;font-size:0.88rem;outline:none;"/>
+        </div>
+        <div class="form-group" style="margin:0;flex:1;flex-direction:row;align-items:center;gap:0.5rem;">
+          <label style="font-size:0.82rem;font-weight:700;color:var(--text2);white-space:nowrap;">Motif</label>
+          <input type="text" id="c-motif" placeholder="Motif de consultation" style="flex:1;padding:0.38rem 0.7rem;border:1.5px solid var(--border);border-radius:var(--radius);font-family:inherit;font-size:0.88rem;outline:none;"/>
+        </div>
+      </div>
+
+      <!-- STEP TABS -->
+      <div style="display:flex;border-bottom:2px solid var(--border);background:#fff;">
+        <button class="c-tab active" onclick="showCTab(1)" id="ctab-1" style="flex:1;padding:0.7rem 0.5rem;border:none;background:transparent;cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--primary);border-bottom:2px solid var(--primary);margin-bottom:-2px;font-family:inherit;">
+          1 · Facteurs risque
+        </button>
+        <button class="c-tab" onclick="showCTab(2)" id="ctab-2" style="flex:1;padding:0.7rem 0.5rem;border:none;background:transparent;cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-2px;font-family:inherit;">
+          2 · Examen clinique
+        </button>
+        <button class="c-tab" onclick="showCTab(3)" id="ctab-3" style="flex:1;padding:0.7rem 0.5rem;border:none;background:transparent;cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-2px;font-family:inherit;">
+          3 · ECG / Abdomen
+        </button>
+        <button class="c-tab" onclick="showCTab(4)" id="ctab-4" style="flex:1;padding:0.7rem 0.5rem;border:none;background:transparent;cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-2px;font-family:inherit;">
+          4 · Auscultation
+        </button>
+        <button class="c-tab" onclick="showCTab(5)" id="ctab-5" style="flex:1;padding:0.7rem 0.5rem;border:none;background:transparent;cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-2px;font-family:inherit;">
+          5 · Écho / Bio
+        </button>
+      </div>
+
+      <!-- ===== PAGE 1 ===== -->
+      <div class="c-page" id="cpage-1" style="padding:1.25rem 1.5rem;">
+        <!-- FACTEURS DE RISQUE -->
+        <fieldset style="border:2px solid var(--primary);border-radius:var(--radius);padding:1rem;margin-bottom:1.25rem;">
+          <legend style="background:var(--primary);color:#fff;padding:0.25rem 0.9rem;border-radius:4px;font-size:0.85rem;font-weight:700;letter-spacing:0.04em;">❤ FACTEURS DE RISQUE CARDIO – VX</legend>
+          <div class="form-grid">
+            <div class="form-group"><label>HTA</label><input type="text" id="c-hta" placeholder="HTA..."/></div>
+            <div class="form-group"><label>Diabète</label><input type="text" id="c-diabete" placeholder="Type, durée..."/></div>
+            <div class="form-group"><label>Tabac</label><input type="text" id="c-tabac" placeholder="Paquet/année..."/></div>
+            <div class="form-group"><label>Obésité</label><input type="text" id="c-obesite" placeholder="Degré..."/></div>
+            <div class="form-group"><label>IMC</label><input type="text" id="c-imc" placeholder="kg/m²"/></div>
+            <div class="form-group"><label>Stress</label><input type="text" id="c-stress" placeholder="Niveau..."/></div>
+            <div class="form-group full"><label>Hérédité</label><input type="text" id="c-heredite" placeholder="Antécédents familiaux cardio-vasculaires..."/></div>
+          </div>
+        </fieldset>
+        <!-- ANTECEDENT -->
+        <fieldset style="border:2px solid #7f8c8d;border-radius:var(--radius);padding:1rem;">
+          <legend style="background:#7f8c8d;color:#fff;padding:0.25rem 0.9rem;border-radius:4px;font-size:0.85rem;font-weight:700;letter-spacing:0.04em;">📋 ANTÉCÉDENTS</legend>
+          <div class="form-grid">
+            <div class="form-group full"><label>Personnel</label><textarea id="c-ant-perso" placeholder="Antécédents personnels..."></textarea></div>
+            <div class="form-group full"><label>Familiaux</label><textarea id="c-ant-fam" placeholder="Antécédents familiaux..."></textarea></div>
+            <div class="form-group full">
+              <label>Traitement en cours</label>
+              <div id="c-traitements-list">
+                <div class="trt-row" style="display:flex;gap:0.5rem;margin-bottom:0.4rem;">
+                  <input type="text" class="trt-input" placeholder="Médicament, posologie..." style="flex:1;padding:0.45rem 0.7rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:0.87rem;font-family:inherit;outline:none;"/>
+                  <button onclick="addTraitement()" style="padding:0.4rem 0.8rem;background:var(--success);color:#fff;border:none;border-radius:var(--radius);cursor:pointer;font-size:1rem;font-weight:700;">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- ===== PAGE 2 ===== -->
+      <div class="c-page" id="cpage-2" style="padding:1.25rem 1.5rem;display:none;">
+        <div class="form-grid" style="margin-bottom:1.25rem;">
+          <div class="form-group full"><label>Examen clinique général</label><textarea id="c-examen-gen" placeholder="Description générale..."></textarea></div>
+          <div class="form-group"><label>Coloration cutanéo-muqueuse</label><input type="text" id="c-coloration" placeholder="Pâle, cyanosée, ictérique..."/></div>
+          <div class="form-group"><label>État d'hydratation</label><input type="text" id="c-hydratation" placeholder="Bien hydraté, déshydraté..."/></div>
+          <div class="form-group"><label>T° (Température)</label><input type="text" id="c-temperature" placeholder="°C"/></div>
+          <div class="form-group"><label>État général</label><input type="text" id="c-etat-gen" placeholder="Bon, altéré..."/></div>
+          <div class="form-group"><label>Dyspnée</label><input type="text" id="c-dyspnee" placeholder="NYHA I-IV, repos, effort..."/></div>
+          <div class="form-group"><label>Taux</label><input type="text" id="c-taux" placeholder="SpO2 %..."/></div>
+          <div class="form-group"><label>Palpitations</label><input type="text" id="c-palpitations" placeholder="Fréquence, durée..."/></div>
+          <div class="form-group"><label>Précordialgie</label><input type="text" id="c-precordialgie" placeholder="Localisation, irradiation..."/></div>
+          <div class="form-group"><label>Lipothymie</label><input type="text" id="c-lipothymie" placeholder="Fréquence, contexte..."/></div>
+          <div class="form-group full"><label>Paroxystique</label><input type="text" id="c-paroxystique" placeholder="Description..."/></div>
+        </div>
+        <fieldset style="border:2px solid var(--accent);border-radius:var(--radius);padding:1rem;">
+          <legend style="background:var(--accent);color:#fff;padding:0.25rem 0.9rem;border-radius:4px;font-size:0.85rem;font-weight:700;">🩺 EXAMEN CLINIQUE — TENSION</legend>
+          <div class="form-grid">
+            <div class="form-group"><label>Bras droit (mmHg)</label><input type="text" id="c-bras-droit" placeholder="ex: 130/80"/></div>
+            <div class="form-group"><label>Bras gauche (mmHg)</label><input type="text" id="c-bras-gauche" placeholder="ex: 128/78"/></div>
+            <div class="form-group"><label>Souffle vasculaire</label><input type="text" id="c-souffle-vasc" placeholder="Présence, localisation..."/></div>
+            <div class="form-group"><label>À l'orthostatisme</label><input type="text" id="c-orthostatisme" placeholder="Hypotension orthostatique..."/></div>
+            <div class="form-group"><label>Pouls périphérique</label><input type="text" id="c-pouls-periph" placeholder="Présent, aboli, filant..."/></div>
+            <div class="form-group"><label>Œdème membres inférieurs</label><input type="text" id="c-oedeme" placeholder="Présence, grade..."/></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- ===== PAGE 3 ===== -->
+      <div class="c-page" id="cpage-3" style="padding:1.25rem 1.5rem;display:none;">
+        <fieldset style="border:2px solid #7f8c8d;border-radius:var(--radius);padding:1rem;margin-bottom:1.25rem;">
+          <legend style="background:#7f8c8d;color:#fff;padding:0.25rem 0.9rem;border-radius:4px;font-size:0.85rem;font-weight:700;">🫁 ABDOMEN</legend>
+          <div class="form-grid">
+            <div class="form-group"><label>RHJ (Reflux hépatojugulaire)</label><input type="text" id="c-rhj" placeholder="+/-"/></div>
+            <div class="form-group"><label>HPM (Hépatomégalie)</label><input type="text" id="c-hpm" placeholder="Présence, taille..."/></div>
+            <div class="form-group full"><label>Autre</label><input type="text" id="c-abdo-autre" placeholder="Ascite, splénomégalie..."/></div>
+          </div>
+        </fieldset>
+        <fieldset style="border:2px solid #2980b9;border-radius:var(--radius);padding:1rem;">
+          <legend style="background:#2980b9;color:#fff;padding:0.25rem 0.9rem;border-radius:4px;font-size:0.85rem;font-weight:700;">⚡ ECG</legend>
+          <div class="form-grid">
+            <div class="form-group"><label>RSR (Rythme sino-rial)</label><input type="text" id="c-rsr" placeholder="Sinusal, FA, flutter..."/></div>
+            <div class="form-group"><label>Fréquence (bpm)</label><input type="text" id="c-ecg-freq" placeholder="ex: 72"/></div>
+            <div class="form-group"><label>Auriculogramme</label><input type="text" id="c-auriculogramme" placeholder="Normal, bifide, ample..."/></div>
+            <div class="form-group"><label>Trouble conductif</label><input type="text" id="c-trouble-cond" placeholder="BAV, BBD, BBG..."/></div>
+            <div class="form-group"><label>Hypertrophie</label><input type="text" id="c-hypertrophie" placeholder="VG, VD, biventriculaire..."/></div>
+            <div class="form-group"><label>Dépolarisation</label><input type="text" id="c-depolarisation" placeholder="Normale, sus-décalage..."/></div>
+            <div class="form-group"><label>QT calculé (ms)</label><input type="text" id="c-qt-calc" placeholder="ms"/></div>
+            <div class="form-group"><label>QT corrigé (ms)</label><input type="text" id="c-qt-corr" placeholder="ms"/></div>
+            <div class="form-group full"><label>Autre ECG</label><input type="text" id="c-ecg-autre" placeholder="Autres anomalies..."/></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- ===== PAGE 4 ===== -->
+      <div class="c-page" id="cpage-4" style="padding:1.25rem 1.5rem;display:none;">
+        <fieldset style="border:2px solid var(--accent);border-radius:var(--radius);padding:1rem;margin-bottom:1.25rem;">
+          <legend style="background:var(--accent);color:#fff;padding:0.25rem 0.9rem;border-radius:4px;font-size:0.85rem;font-weight:700;">🫀 AUSCULTATION CARDIAQUE</legend>
+          <div class="form-grid">
+            <div class="form-group full"><label>Souffle</label><input type="text" id="c-souffle-card" placeholder="Systolique, diastolique, grade, foyer..."/></div>
+            <div class="form-group full"><label>Bruit de galop</label><input type="text" id="c-galop" placeholder="B3, B4, présent/absent..."/></div>
+            <div class="form-group full"><label>Frottement péricardique</label><input type="text" id="c-frottement" placeholder="Présent, absent, caractéristiques..."/></div>
+          </div>
+        </fieldset>
+        <fieldset style="border:2px solid #16a085;border-radius:var(--radius);padding:1rem;">
+          <legend style="background:#16a085;color:#fff;padding:0.25rem 0.9rem;border-radius:4px;font-size:0.85rem;font-weight:700;">🫁 AUSCULTATION PULMONAIRE</legend>
+          <div class="form-grid">
+            <div class="form-group"><label>Murmure vésiculaire</label><input type="text" id="c-murmure" placeholder="Normal, diminué, aboli..."/></div>
+            <div class="form-group"><label>Crépitant</label><input type="text" id="c-crepitant" placeholder="Présent, bilatéral, bases..."/></div>
+            <div class="form-group"><label>Sibilant</label><input type="text" id="c-sibilant" placeholder="Présent, absent..."/></div>
+            <div class="form-group full"><label>Autre</label><input type="text" id="c-pulm-autre" placeholder="Frottement pleural, matité..."/></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- ===== PAGE 5 ===== -->
+      <div class="c-page" id="cpage-5" style="padding:1.25rem 1.5rem;display:none;">
+        <fieldset style="border:2px solid #8e44ad;border-radius:var(--radius);padding:1rem;margin-bottom:1.25rem;">
+          <legend style="background:#8e44ad;color:#fff;padding:0.25rem 0.9rem;border-radius:4px;font-size:0.85rem;font-weight:700;">🔬 ÉCHOCARDIOGRAPHIE</legend>
+          <div class="form-grid">
+            <div class="form-group"><label>Échogénicité</label><input type="text" id="c-echogenicite" placeholder="Bonne, mauvaise..."/></div>
+            <div class="form-group"><label>Diam. télédiastolique (mm)</label><input type="text" id="c-dtd" placeholder="mm"/></div>
+            <div class="form-group"><label>Diam. télésystolique (mm)</label><input type="text" id="c-dts" placeholder="mm"/></div>
+            <div class="form-group"><label>Cinétique</label><input type="text" id="c-cinetique" placeholder="Normale, hypokinésie..."/></div>
+            <div class="form-group"><label>Valvulopathie</label><input type="text" id="c-valvulopathie" placeholder="IM, IA, RM, RA, IT..."/></div>
+            <div class="form-group"><label>OG Diam. (mm)</label><input type="text" id="c-og-diam" placeholder="mm"/></div>
+            <div class="form-group"><label>Volume (ml)</label><input type="text" id="c-og-vol" placeholder="ml"/></div>
+            <div class="form-group"><label>Ao (Aorte) (mm)</label><input type="text" id="c-ao" placeholder="mm"/></div>
+            <div class="form-group"><label>VD (mm)</label><input type="text" id="c-vd" placeholder="mm"/></div>
+            <div class="form-group"><label>IT (Insuffisance tricuspide)</label><input type="text" id="c-it" placeholder="Grade..."/></div>
+            <div class="form-group"><label>PAPS (mmHg)</label><input type="text" id="c-paps" placeholder="mmHg"/></div>
+            <div class="form-group full"><label>Autre écho</label><input type="text" id="c-echo-autre" placeholder="FE, péricarde, autres..."/></div>
+          </div>
+        </fieldset>
+        <fieldset style="border:2px solid #27ae60;border-radius:var(--radius);padding:1rem;">
+          <legend style="background:#27ae60;color:#fff;padding:0.25rem 0.9rem;border-radius:4px;font-size:0.85rem;font-weight:700;">🧪 BIOLOGIE</legend>
+          <div class="form-grid">
+            <div class="form-group"><label>Glycémie (g/l)</label><input type="text" id="c-glycemie" placeholder="g/l"/></div>
+            <div class="form-group"><label>HbA1c (%)</label><input type="text" id="c-hba1c" placeholder="%"/></div>
+            <div class="form-group"><label>Urée (g/l)</label><input type="text" id="c-uree" placeholder="g/l"/></div>
+            <div class="form-group"><label>Créatinine (mg/l)</label><input type="text" id="c-creatinine" placeholder="mg/l"/></div>
+            <div class="form-group"><label>Clairance (ml/mn)</label><input type="text" id="c-clairance" placeholder="ml/mn"/></div>
+            <div class="form-group"><label>Ionogramme Na+ (mEq/l)</label><input type="text" id="c-ionogramme" placeholder="Na+, K+..."/></div>
+            <div class="form-group"><label>LDL Cholestérol (g/l)</label><input type="text" id="c-ldl" placeholder="g/l"/></div>
+            <div class="form-group"><label>HDL (g/l)</label><input type="text" id="c-hdl" placeholder="g/l"/></div>
+            <div class="form-group"><label>Triglycérides (g/l)</label><input type="text" id="c-triglycérides" placeholder="g/l"/></div>
+            <div class="form-group"><label>Protéinurie (g/24h)</label><input type="text" id="c-proteinurie" placeholder="g/24h"/></div>
+            <div class="form-group"><label>Micro-albuminurie</label><input type="text" id="c-microalb" placeholder="mg/24h"/></div>
+            <div class="form-group"><label>FNS (NFS)</label><input type="text" id="c-fns" placeholder="Hb, GB, Plt..."/></div>
+            <div class="form-group"><label>VS (mm/h)</label><input type="text" id="c-vs" placeholder="mm/h"/></div>
+            <div class="form-group"><label>CRP (mg/l)</label><input type="text" id="c-crp" placeholder="mg/l"/></div>
+            <div class="form-group"><label>TGO (UI/l)</label><input type="text" id="c-tgo" placeholder="UI/l"/></div>
+            <div class="form-group"><label>TGP (UI/l)</label><input type="text" id="c-tgp" placeholder="UI/l"/></div>
+            <div class="form-group"><label>Albumine (g/l)</label><input type="text" id="c-albumine" placeholder="g/l"/></div>
+            <div class="form-group"><label>TP (%)</label><input type="text" id="c-tp" placeholder="%"/></div>
+            <div class="form-group"><label>INR</label><input type="text" id="c-inr" placeholder="ex: 2.5"/></div>
+            <div class="form-group full"><label>Remarque</label><textarea id="c-bio-remarque" placeholder="Commentaires biologiques, autres examens..."></textarea></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- BOTTOM ACTIONS -->
+      <div style="padding:1rem 1.5rem;border-top:1px solid var(--border);background:#f8f9fb;display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;gap:0.5rem;">
+          <button class="btn btn-gray" id="c-btn-prev" onclick="navCTab(-1)" style="display:none;">← Précédent</button>
+          <button class="btn btn-blue" id="c-btn-next" onclick="navCTab(1)">Suivant →</button>
+        </div>
+        <div style="display:flex;gap:0.75rem;">
+          <button class="btn btn-green" onclick="saveConsult()">💾 Enregistrer</button>
+          <button class="btn btn-gray" onclick="closeModal('modal-consult')">Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RDV -->
+<div class="modal-overlay hidden" id="modal-rdv">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-rdv-title">Nouveau Rendez-vous</span>
+      <button class="modal-close" onclick="closeModal('modal-rdv')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Patient *</label>
+          <select id="r-patient"><option value="">-- Sélectionner un patient --</option></select>
+        </div>
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date" id="r-date"/>
+        </div>
+        <div class="form-group">
+          <label>Heure *</label>
+          <input type="time" id="r-heure"/>
+        </div>
+        <div class="form-group full">
+          <label>Motif</label>
+          <input type="text" id="r-motif" placeholder="Motif du rendez-vous"/>
+        </div>
+        <div class="form-group full">
+          <label>Statut</label>
+          <select id="r-statut">
+            <option value="Confirmé">Confirmé</option>
+            <option value="En attente">En attente</option>
+            <option value="Annulé">Annulé</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-blue" onclick="saveRdv()">💾 Enregistrer</button>
+        <button class="btn btn-gray" onclick="closeModal('modal-rdv')">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL VIEW PATIENT -->
+<div class="modal-overlay hidden" id="modal-view">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Fiche Patient</span>
+      <button class="modal-close" onclick="closeModal('modal-view')">✕</button>
+    </div>
+    <div class="modal-body" id="modal-view-body"></div>
+  </div>
+</div>
+
+<!-- PRINT ZONE (invisible, shown only at print time) -->
+<div id="print-zone"></div>
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+
+<!-- MODAL ORDONNANCE -->
+<div class="modal-overlay hidden" id="modal-ordo">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-header" style="background:#2c3e50;">
+      <span class="modal-title">📝 Ordonnance Médicale</span>
+      <button class="modal-close" onclick="closeModal('modal-ordo')">✕</button>
+    </div>
+    <div class="modal-body" style="padding:1.25rem 1.5rem;">
+      <!-- Patient info bar -->
+      <div id="ordo-pat-info" style="background:#eef2f7;border-radius:8px;padding:0.75rem 1rem;margin-bottom:1rem;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0.5rem;font-size:0.85rem;">
+        <div><span style="color:var(--text3);font-weight:600;font-size:0.75rem;display:block;">NOM PRÉNOM</span><strong id="op-nom">—</strong></div>
+        <div><span style="color:var(--text3);font-weight:600;font-size:0.75rem;display:block;">ÂGE</span><strong id="op-age" style="color:var(--accent);">—</strong></div>
+        <div><span style="color:var(--text3);font-weight:600;font-size:0.75rem;display:block;">SEXE</span><strong id="op-sexe">—</strong></div>
+        <div><span style="color:var(--text3);font-weight:600;font-size:0.75rem;display:block;">DATE</span><input type="date" id="ordo-date" style="border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:0.82rem;font-family:inherit;outline:none;width:100%;"/></div>
+      </div>
+      <!-- Diagnostic / motif -->
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label style="font-weight:700;color:var(--primary);">Diagnostic / Motif de l'ordonnance</label>
+        <input type="text" id="ordo-diagnostic" placeholder="Diagnostic principal..."/>
+      </div>
+      <!-- Médicaments -->
+      <div style="margin-bottom:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <label style="font-weight:700;color:var(--primary);">Médicaments prescrits</label>
+          <button class="btn btn-green" style="padding:0.3rem 0.8rem;font-size:0.82rem;" onclick="addOrdoLine()">+ Ajouter médicament</button>
+        </div>
+        <div id="ordo-meds-list">
+          <!-- lines injected by JS -->
+        </div>
+      </div>
+      <!-- Examens complémentaires -->
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label style="font-weight:700;color:var(--primary);">Examens complémentaires demandés</label>
+        <textarea id="ordo-examens" rows="2" placeholder="ECG, Echo, Biologie..."></textarea>
+      </div>
+      <!-- Recommandations -->
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label style="font-weight:700;color:var(--primary);">Recommandations / Conseils</label>
+        <textarea id="ordo-conseils" rows="2" placeholder="Repos, régime, activité physique..."></textarea>
+      </div>
+      <!-- Renouvellement -->
+      <div style="display:flex;gap:1rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap;">
+        <div class="form-group" style="margin:0;flex:1;min-width:150px;">
+          <label>Prochain RDV dans</label>
+          <input type="text" id="ordo-rdv" placeholder="ex: 1 mois"/>
+        </div>
+        <div class="form-group" style="margin:0;flex:1;min-width:150px;">
+          <label>Durée du traitement</label>
+          <input type="text" id="ordo-duree" placeholder="ex: 3 mois"/>
+        </div>
+        <div class="form-group" style="margin:0;flex:1;min-width:150px;">
+          <label>Non substituable</label>
+          <select id="ordo-nonsub"><option value="">—</option><option value="Oui">Oui</option><option value="Non">Non</option></select>
+        </div>
+      </div>
+      <!-- Actions -->
+      <div style="display:flex;gap:0.75rem;border-top:1px solid var(--border);padding-top:1rem;flex-wrap:wrap;">
+        <button class="btn btn-green" onclick="saveOrdonnance()">💾 Enregistrer</button>
+        <button class="btn btn-blue" onclick="saveAndPrintOrdonnance()">🖨 Enregistrer & Imprimer</button>
+        <button class="btn btn-gray" onclick="closeModal('modal-ordo')">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================
+// DB — IndexedDB
+// ============================
+let db;
+const DB_NAME = 'CabinetCardio', DB_VERSION = 3;
+
+function initDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('patients')) {
+        const ps = d.createObjectStore('patients', { keyPath: 'id', autoIncrement: true });
+        ps.createIndex('nom', 'nom', { unique: false });
+        ps.createIndex('ddn', 'ddn', { unique: false });
+      }
+      if (!d.objectStoreNames.contains('consultations')) {
+        const cs = d.createObjectStore('consultations', { keyPath: 'id', autoIncrement: true });
+        cs.createIndex('patientId', 'patientId', { unique: false });
+        cs.createIndex('date', 'date', { unique: false });
+      }
+      if (!d.objectStoreNames.contains('rendezvous')) {
+        const rs = d.createObjectStore('rendezvous', { keyPath: 'id', autoIncrement: true });
+        rs.createIndex('patientId', 'patientId', { unique: false });
+        rs.createIndex('date', 'date', { unique: false });
+      }
+      if (!d.objectStoreNames.contains('settings')) {
+        d.createObjectStore('settings', { keyPath: 'key' });
+      }
+      if (!d.objectStoreNames.contains('ordonnances')) {
+        const os = d.createObjectStore('ordonnances', { keyPath: 'id', autoIncrement: true });
+        os.createIndex('patientId', 'patientId', { unique: false });
+        os.createIndex('date', 'date', { unique: false });
+      }
+    };
+    req.onsuccess = e => { db = e.target.result; resolve(); };
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function dbGet(store, key) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readonly');
+    const req = tx.objectStore(store).get(key);
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+function dbGetAll(store) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readonly');
+    const req = tx.objectStore(store).getAll();
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+function dbPut(store, obj) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readwrite');
+    const req = tx.objectStore(store).put(obj);
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+function dbAdd(store, obj) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readwrite');
+    const req = tx.objectStore(store).add(obj);
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+function dbDelete(store, key) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readwrite');
+    const req = tx.objectStore(store).delete(key);
+    req.onsuccess = () => res();
+    req.onerror = () => rej(req.error);
+  });
+}
+function dbClear(store) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readwrite');
+    const req = tx.objectStore(store).clear();
+    req.onsuccess = () => res();
+    req.onerror = () => rej(req.error);
+  });
+}
+
+// ============================
+// AUTH
+// ============================
+const DEFAULT_PW = 'cardio2024';
+let currentPw = localStorage.getItem('cabPW') || DEFAULT_PW;
+
+async function doLogin() {
+  const val = document.getElementById('login-input').value;
+  const msg = document.getElementById('login-msg');
+  if (val === currentPw) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    msg.style.display = 'none';
+    updateDashboard();
+    updateDateTime();
+    setInterval(updateDateTime, 30000);
+    showToast('Bienvenue Dr Chakroune ✚', 'success');
+  } else {
+    msg.style.display = 'block';
+    document.getElementById('login-input').value = '';
+    // Voice feedback (if supported)
+    if (window.speechSynthesis) {
+      const u = new SpeechSynthesisUtterance('Mot de passe incorrect');
+      u.lang = 'fr-FR'; speechSynthesis.speak(u);
+    }
+  }
+}
+
+function logout() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('login-input').value = '';
+}
+
+function changePassword() {
+  const old = document.getElementById('pw-old').value;
+  const nw = document.getElementById('pw-new').value;
+  const cf = document.getElementById('pw-confirm').value;
+  if (old !== currentPw) { showToast('Ancien mot de passe incorrect', 'error'); return; }
+  if (!nw || nw.length < 4) { showToast('Le nouveau mot de passe doit faire au moins 4 caractères', 'error'); return; }
+  if (nw !== cf) { showToast('Les mots de passe ne correspondent pas', 'error'); return; }
+  currentPw = nw;
+  localStorage.setItem('cabPW', nw);
+  document.getElementById('pw-old').value = '';
+  document.getElementById('pw-new').value = '';
+  document.getElementById('pw-confirm').value = '';
+  showToast('Mot de passe modifié avec succès ✔', 'success');
+}
+
+function saveCabinetInfo() { showToast('Informations enregistrées ✔', 'success'); }
+
+// ============================
+// NAVIGATION
+// ============================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const page = document.getElementById('page-' + name);
+  if (page) page.classList.add('active');
+  document.querySelectorAll('.nav-item[data-page="' + name + '"]').forEach(n => n.classList.add('active'));
+  if (name === 'dashboard') updateDashboard();
+  if (name === 'patients') renderPatients();
+  if (name === 'consultations') renderConsults();
+  if (name === 'rendezvous') renderRdv();
+  if (name === 'ordonnances') renderOrdoHistory();
+}
+
+// ============================
+// DATE/TIME
+// ============================
+function updateDateTime() {
+  const now = new Date();
+  const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  const str = now.toLocaleDateString('fr-FR', opts);
+  const t = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const el = document.getElementById('hdr-date');
+  const el2 = document.getElementById('dash-datetime');
+  if (el) el.textContent = str + ' — ' + t;
+  if (el2) el2.textContent = str + ' — ' + t;
+}
+
+function calcAge(ddn) {
+  if (!ddn) return '—';
+  const b = new Date(ddn), now = new Date();
+  let age = now.getFullYear() - b.getFullYear();
+  const m = now.getMonth() - b.getMonth();
+  if (m < 0 || (m === 0 && now.getDate() < b.getDate())) age--;
+  return age + ' ans';
+}
+function fmtDate(d) {
+  if (!d) return '—';
+  return new Date(d).toLocaleDateString('fr-FR');
+}
+
+// ============================
+// DASHBOARD
+// ============================
+async function updateDashboard() {
+  const patients = await dbGetAll('patients');
+  const consults = await dbGetAll('consultations');
+  const rdvs = await dbGetAll('rendezvous');
+  document.getElementById('d-patients').textContent = patients.length;
+  document.getElementById('d-consult').textContent = consults.length;
+  document.getElementById('d-rdv-total').textContent = rdvs.length;
+  const today = new Date().toISOString().split('T')[0];
+  const todayRdv = rdvs.filter(r => r.date === today);
+  document.getElementById('d-rdv-today').textContent = todayRdv.length;
+  document.getElementById('d-male').textContent = patients.filter(p => p.sexe === 'Masculin').length;
+  document.getElementById('d-female').textContent = patients.filter(p => p.sexe === 'Féminin').length;
+
+  // Recent patients
+  const rec = patients.slice(-5).reverse();
+  const recEl = document.getElementById('dash-recent-patients');
+  if (rec.length === 0) { recEl.innerHTML = '<div style="color:var(--text3);font-size:0.85rem;">Aucun patient</div>'; }
+  else {
+    recEl.innerHTML = rec.map(p => `
+      <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid var(--border);">
+        <div style="width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0;">${(p.nom[0]||'?')+(p.prenom[0]||'')}</div>
+        <div>
+          <div style="font-size:0.88rem;font-weight:600;">${p.nom} ${p.prenom}</div>
+          <div style="font-size:0.78rem;color:var(--text3);">${calcAge(p.ddn)} — ${p.sexe||'—'}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  // Next RDV
+  const upcoming = rdvs.filter(r => r.date >= today).sort((a,b) => (a.date+a.heure).localeCompare(b.date+b.heure)).slice(0,5);
+  const rdvEl = document.getElementById('dash-next-rdv');
+  if (upcoming.length === 0) { rdvEl.innerHTML = '<div style="color:var(--text3);font-size:0.85rem;">Aucun rendez-vous à venir</div>'; }
+  else {
+    const patMap = {};
+    patients.forEach(p => patMap[p.id] = p);
+    rdvEl.innerHTML = upcoming.map(r => {
+      const pat = patMap[r.patientId];
+      const statusClass = r.statut === 'Confirmé' ? 'confirmed' : r.statut === 'Annulé' ? 'cancelled' : 'pending';
+      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);">
+        <div>
+          <div style="font-size:0.88rem;font-weight:600;">${pat ? pat.nom+' '+pat.prenom : '—'}</div>
+          <div style="font-size:0.78rem;color:var(--text3);">${fmtDate(r.date)} à ${r.heure||'—'}</div>
+        </div>
+        <span class="rdv-badge ${statusClass}">${r.statut}</span>
+      </div>`;
+    }).join('');
+  }
+}
+
+// ============================
+// PRINT ALL PATIENTS
+// ============================
+function printAllPatients() {
+  const rows = document.querySelectorAll('#patients-tbody tr');
+  if (rows.length === 0) { showToast('Aucun patient à imprimer', 'error'); return; }
+  // gather data from current filtered view
+  let rowsHtml = '';
+  rows.forEach((tr, i) => {
+    const tds = tr.querySelectorAll('td');
+    if (tds.length < 8) return;
+    const nom = tds[1].querySelector('span') ? tds[1].querySelector('span').textContent : tds[1].textContent;
+    const ddn = tds[2].textContent.replace(/\s+/g,' ').trim();
+    const tel = tds[3].textContent.trim();
+    const sexe = tds[4].textContent.trim();
+    const sit = tds[5].textContent.trim();
+    const prof = tds[6].textContent.trim();
+    const assure = tds[7].textContent.trim();
+    const bg = i%2===0 ? '#fff' : '#f8fafc';
+    rowsHtml += `<tr style="background:${bg};">
+      <td style="padding:6px 8px;border:1px solid #d8d8d4;text-align:center;font-weight:600;color:#2c3e50;">${i+1}</td>
+      <td style="padding:6px 8px;border:1px solid #d8d8d4;font-weight:700;">${nom}</td>
+      <td style="padding:6px 8px;border:1px solid #d8d8d4;">${ddn}</td>
+      <td style="padding:6px 8px;border:1px solid #d8d8d4;">${tel}</td>
+      <td style="padding:6px 8px;border:1px solid #d8d8d4;text-align:center;">${sexe}</td>
+      <td style="padding:6px 8px;border:1px solid #d8d8d4;">${sit}</td>
+      <td style="padding:6px 8px;border:1px solid #d8d8d4;">${prof}</td>
+      <td style="padding:6px 8px;border:1px solid #d8d8d4;text-align:center;">${assure}</td>
+    </tr>`;
+  });
+  const today = new Date().toLocaleDateString('fr-FR');
+  const zone = document.getElementById('print-zone');
+  zone.innerHTML = `
+    <div style="font-family:'Source Sans 3',Georgia,serif;color:#1a1a1a;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #2c3e50;padding-bottom:12px;margin-bottom:16px;">
+        <div>
+          <div style="font-size:1.4rem;font-weight:700;color:#2c3e50;">Cabinet Médical Cardio</div>
+          <div style="font-size:0.95rem;color:#c0392b;font-weight:600;">Dr Chakroune Fycele — Cardiologue</div>
+        </div>
+        <div style="text-align:right;font-size:0.85rem;color:#888;">
+          <div style="font-size:2rem;color:#c0392b;font-weight:700;">✚</div>
+          <div>Imprimé le ${today}</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="display:inline-block;background:#2c3e50;color:#fff;padding:6px 32px;border-radius:20px;font-size:1rem;font-weight:700;letter-spacing:0.06em;">LISTE DES PATIENTS</div>
+        <div style="font-size:0.82rem;color:#888;margin-top:6px;">${rows.length} patient(s) — Édité le ${today}</div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+        <thead>
+          <tr style="background:#2c3e50;color:#fff;">
+            <th style="padding:8px;text-align:center;width:36px;">#</th>
+            <th style="padding:8px;text-align:left;">Nom Prénom</th>
+            <th style="padding:8px;text-align:left;">DDN / Âge</th>
+            <th style="padding:8px;text-align:left;">Téléphone</th>
+            <th style="padding:8px;text-align:center;">Sexe</th>
+            <th style="padding:8px;text-align:left;">Situation</th>
+            <th style="padding:8px;text-align:left;">Profession</th>
+            <th style="padding:8px;text-align:center;">Assuré</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div style="margin-top:24px;border-top:1px solid #d8d8d4;padding-top:8px;text-align:center;font-size:0.75rem;color:#aaa;">
+        Cabinet Médical Cardio — Dr Chakroune Fycele — Document confidentiel
+      </div>
+    </div>`;
+  zone.style.display = 'block';
+  setTimeout(() => { window.print(); setTimeout(() => { zone.style.display='none'; zone.innerHTML=''; }, 600); }, 200);
+}
+
+// ============================
+// PATIENTS
+// ============================
+let allPatients = [];
+let editingPatientId = null;
+
+async function renderPatients() {
+  allPatients = await dbGetAll('patients');
+  filterPatients();
+}
+
+function filterPatients() {
+  const sNom = (document.getElementById('s-nom').value||'').toLowerCase();
+  const sAge = document.getElementById('s-age').value;
+  const sDdn = document.getElementById('s-ddn').value;
+  const sSexe = document.getElementById('s-sexe').value;
+
+  let filtered = allPatients.filter(p => {
+    const name = (p.nom+' '+p.prenom).toLowerCase();
+    if (sNom && !name.includes(sNom)) return false;
+    if (sSexe && p.sexe !== sSexe) return false;
+    if (sDdn && p.ddn !== sDdn) return false;
+    if (sAge) {
+      const age = parseInt(calcAge(p.ddn));
+      if (isNaN(age) || age !== parseInt(sAge)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById('patients-tbody');
+  const empty = document.getElementById('patients-empty');
+  const count = document.getElementById('patient-count');
+  count.textContent = `${filtered.length} patient(s) affiché(s) sur ${allPatients.length}`;
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    tbody.innerHTML = filtered.map((p, i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <div style="width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0;">${(p.nom[0]||'?')+(p.prenom[0]||'')}</div>
+            <span style="cursor:pointer;color:var(--primary);font-weight:600;" onclick="viewPatient(${p.id})">${p.nom} ${p.prenom}</span>
+          </div>
+        </td>
+        <td>${fmtDate(p.ddn)}<br/><small style="color:var(--text3);">${calcAge(p.ddn)}</small></td>
+        <td>${p.tel||'—'}</td>
+        <td><span class="badge ${p.sexe==='Féminin'?'badge-f':'badge-m'}">${p.sexe||'—'}</span></td>
+        <td>${p.situation||'—'}</td>
+        <td>${p.profession||'—'}</td>
+        <td><span class="badge badge-ok">${p.assure||'—'}</span></td>
+        <td>
+          <button class="action-btn" style="background:#eaf7f0;color:#1e8449;margin-right:3px;" onclick="viewPatient(${p.id})">👁 Fiche</button>
+          <button class="action-btn" style="background:#fef3e2;color:#b7770d;margin-right:3px;" onclick="printPatient(${p.id})">🖨 Imprimer</button>
+          <button class="action-btn" style="background:#f0eaff;color:#6c3eb3;margin-right:3px;" onclick="openOrdonnance(${p.id})">📝 Ordonnance</button>
+          <button class="action-btn edit" onclick="openPatientModal(${p.id})">✏ Modifier</button>
+          <button class="action-btn del" onclick="deletePatient(${p.id})" style="margin-left:4px;">🗑</button>
+        </td>
+      </tr>`).join('');
+  }
+}
+
+function resetSearch() {
+  document.getElementById('s-nom').value = '';
+  document.getElementById('s-age').value = '';
+  document.getElementById('s-ddn').value = '';
+  document.getElementById('s-sexe').value = '';
+  filterPatients();
+}
+
+async function openPatientModal(id) {
+  editingPatientId = id || null;
+  const fields = ['nom','prenom','ddn','tel','sexe','situation','profession','assure','medecin','ant-perso','ant-chir','ant-fam','autres'];
+  fields.forEach(f => { const el = document.getElementById('p-'+f); if(el) el.value = ''; });
+  document.getElementById('modal-patient-title').textContent = id ? 'Modifier le patient' : 'Nouveau Patient';
+  if (id) {
+    const p = await dbGet('patients', id);
+    if (p) {
+      document.getElementById('p-nom').value = p.nom||'';
+      document.getElementById('p-prenom').value = p.prenom||'';
+      document.getElementById('p-ddn').value = p.ddn||'';
+      document.getElementById('p-tel').value = p.tel||'';
+      document.getElementById('p-sexe').value = p.sexe||'';
+      document.getElementById('p-situation').value = p.situation||'';
+      document.getElementById('p-profession').value = p.profession||'';
+      document.getElementById('p-assure').value = p.assure||'';
+      document.getElementById('p-medecin').value = p.medecin||'';
+      document.getElementById('p-ant-perso').value = p.antPerso||'';
+      document.getElementById('p-ant-chir').value = p.antChir||'';
+      document.getElementById('p-ant-fam').value = p.antFam||'';
+      document.getElementById('p-autres').value = p.autres||'';
+    }
+  }
+  document.getElementById('modal-patient').classList.remove('hidden');
+}
+
+async function savePatient() {
+  const nom = document.getElementById('p-nom').value.trim();
+  const prenom = document.getElementById('p-prenom').value.trim();
+  const ddn = document.getElementById('p-ddn').value;
+  const sexe = document.getElementById('p-sexe').value;
+  if (!nom || !prenom) { showToast('Nom et prénom sont obligatoires', 'error'); return; }
+  if (!sexe) { showToast('Veuillez sélectionner le sexe', 'error'); return; }
+  const obj = {
+    nom, prenom, ddn, sexe,
+    tel: document.getElementById('p-tel').value,
+    situation: document.getElementById('p-situation').value,
+    profession: document.getElementById('p-profession').value,
+    assure: document.getElementById('p-assure').value,
+    medecin: document.getElementById('p-medecin').value,
+    antPerso: document.getElementById('p-ant-perso').value,
+    antChir: document.getElementById('p-ant-chir').value,
+    antFam: document.getElementById('p-ant-fam').value,
+    autres: document.getElementById('p-autres').value,
+    updatedAt: new Date().toISOString()
+  };
+  if (editingPatientId) { obj.id = editingPatientId; await dbPut('patients', obj); showToast('Patient modifié ✔', 'success'); }
+  else { obj.createdAt = new Date().toISOString(); await dbAdd('patients', obj); showToast('Patient ajouté ✔', 'success'); }
+  closeModal('modal-patient');
+  renderPatients();
+  updateDashboard();
+}
+
+async function deletePatient(id) {
+  if (!confirm('Supprimer ce patient ? Cette action est irréversible.')) return;
+  await dbDelete('patients', id);
+  showToast('Patient supprimé', 'error');
+  renderPatients();
+  updateDashboard();
+}
+
+async function viewPatient(id) {
+  const p = await dbGet('patients', id);
+  if (!p) return;
+  const body = document.getElementById('modal-view-body');
+  const initials = (p.nom[0]||'?') + (p.prenom[0]||'');
+  body.innerHTML = buildPatientSheet(p, initials, false);
+  document.getElementById('modal-view').classList.remove('hidden');
+}
+
+function buildPatientSheet(p, initials, forPrint) {
+  const btnClass = forPrint ? 'style="display:none"' : '';
+  return `
+    <div style="font-family:'Source Sans 3',sans-serif;color:#1a1a1a;max-width:800px;margin:0 auto;">
+      <!-- EN-TÊTE CABINET -->
+      <div style="background:#2c3e50;color:#fff;padding:1.25rem 1.5rem;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:1.3rem;font-weight:700;letter-spacing:0.02em;">Cabinet Médical Cardio</div>
+          <div style="font-size:0.95rem;color:#bdc3c7;margin-top:2px;">Dr Chakroune Fycele — Cardiologue</div>
+        </div>
+        <div style="text-align:right;font-size:0.82rem;color:#bdc3c7;">
+          <div>✚ Cardiologie</div>
+          <div style="margin-top:4px;">Date : ${new Date().toLocaleDateString('fr-FR')}</div>
+        </div>
+      </div>
+      <!-- IDENTITE -->
+      <div style="border:2px solid #2c3e50;border-top:none;padding:1rem 1.5rem;background:#f8fafc;">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.75rem;">
+          <div style="width:54px;height:54px;border-radius:50%;background:#2c3e50;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0;">${initials}</div>
+          <div>
+            <div style="font-size:1.4rem;font-weight:700;">${p.nom.toUpperCase()} ${p.prenom}</div>
+            <div style="font-size:0.85rem;color:#555;">Né(e) le ${fmtDate(p.ddn)} — <strong style="color:#c0392b;">${calcAge(p.ddn)}</strong></div>
+          </div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:0.87rem;">
+          <tbody>
+            <tr style="background:#fff;">
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;font-weight:600;color:#555;width:140px;">Sexe</td>
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;">${p.sexe||'—'}</td>
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;font-weight:600;color:#555;width:140px;">Téléphone</td>
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;">${p.tel||'—'}</td>
+            </tr>
+            <tr>
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;font-weight:600;color:#555;">Situation familiale</td>
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;">${p.situation||'—'}</td>
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;font-weight:600;color:#555;">Profession</td>
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;">${p.profession||'—'}</td>
+            </tr>
+            <tr style="background:#fff;">
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;font-weight:600;color:#555;">Assuré(e)</td>
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;">${p.assure||'—'}</td>
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;font-weight:600;color:#555;">Médecin traitant</td>
+              <td style="padding:5px 10px;border:1px solid #d8d8d4;">${p.medecin||'—'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- ANTECEDENTS -->
+      ${p.antPerso||p.antChir||p.antFam ? `
+      <div style="border:2px solid #2c3e50;border-top:none;padding:0.75rem 1.5rem;">
+        <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#2c3e50;margin-bottom:0.5rem;">Antécédents médicaux</div>
+        <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+          ${p.antPerso ? `<tr><td style="padding:5px 10px;border:1px solid #d8d8d4;font-weight:600;color:#555;width:200px;background:#f8fafc;">Personnels</td><td style="padding:5px 10px;border:1px solid #d8d8d4;">${p.antPerso}</td></tr>` : ''}
+          ${p.antChir ? `<tr><td style="padding:5px 10px;border:1px solid #d8d8d4;font-weight:600;color:#555;background:#f8fafc;">Chirurgicaux</td><td style="padding:5px 10px;border:1px solid #d8d8d4;">${p.antChir}</td></tr>` : ''}
+          ${p.antFam ? `<tr><td style="padding:5px 10px;border:1px solid #d8d8d4;font-weight:600;color:#555;background:#f8fafc;">Familiaux</td><td style="padding:5px 10px;border:1px solid #d8d8d4;">${p.antFam}</td></tr>` : ''}
+        </table>
+      </div>` : ''}
+      ${p.autres ? `
+      <div style="border:2px solid #2c3e50;border-top:none;padding:0.75rem 1.5rem;">
+        <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#2c3e50;margin-bottom:0.5rem;">Autres informations</div>
+        <div style="font-size:0.85rem;">${p.autres}</div>
+      </div>` : ''}
+      <!-- FOOTER -->
+      <div style="border:2px solid #2c3e50;border-top:none;border-radius:0 0 8px 8px;padding:0.6rem 1.5rem;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#888;">
+        <span>Cabinet Médical Cardio — Dr Chakroune Fycele</span>
+        <span>Imprimé le ${new Date().toLocaleDateString('fr-FR')}</span>
+      </div>
+      <!-- BUTTONS -->
+      <div ${btnClass} class="no-print" style="display:flex;gap:0.75rem;margin-top:1rem;justify-content:flex-end;">
+        <button class="btn btn-blue" onclick="printPatientFromView()">🖨 Imprimer la fiche</button>
+        <button class="btn btn-gray" onclick="closeModal('modal-view')">Fermer</button>
+      </div>
+    </div>`;
+}
+
+async function printPatient(id) {
+  const p = await dbGet('patients', id);
+  if (!p) return;
+  const initials = (p.nom[0]||'?') + (p.prenom[0]||'');
+  const zone = document.getElementById('print-zone');
+  zone.innerHTML = buildPatientSheet(p, initials, true);
+  zone.style.display = 'block';
+  setTimeout(() => { window.print(); setTimeout(() => { zone.style.display='none'; zone.innerHTML=''; }, 500); }, 200);
+}
+
+let _printPatientData = null;
+function printPatientFromView() {
+  const zone = document.getElementById('print-zone');
+  zone.innerHTML = document.getElementById('modal-view-body').innerHTML;
+  // remove the button row from print zone
+  const btns = zone.querySelector('.no-print');
+  if (btns) btns.style.display = 'none';
+  zone.style.display = 'block';
+  setTimeout(() => { window.print(); setTimeout(() => { zone.style.display='none'; zone.innerHTML=''; }, 500); }, 200);
+}
+
+// ============================
+// CONSULTATIONS — 5 pages
+// ============================
+let editingConsultId = null;
+let currentCTab = 1;
+let cachedPatients = [];
+
+// Tab navigation
+function showCTab(n) {
+  currentCTab = n;
+  document.querySelectorAll('.c-page').forEach((p,i) => p.style.display = (i+1===n)?'block':'none');
+  document.querySelectorAll('.c-tab').forEach((t,i) => {
+    t.style.color = (i+1===n) ? 'var(--primary)' : 'var(--text3)';
+    t.style.borderBottomColor = (i+1===n) ? 'var(--primary)' : 'transparent';
+    t.style.fontWeight = (i+1===n) ? '700' : '500';
+  });
+  const prev = document.getElementById('c-btn-prev');
+  const next = document.getElementById('c-btn-next');
+  if (prev) prev.style.display = n > 1 ? 'inline-flex' : 'none';
+  if (next) next.style.display = n < 5 ? 'inline-flex' : 'none';
+}
+function navCTab(dir) { showCTab(Math.max(1, Math.min(5, currentCTab + dir))); }
+
+function onPatientSelect() {
+  const sel = document.getElementById('c-patient');
+  const pid = parseInt(sel.value);
+  const p = cachedPatients.find(x => x.id === pid);
+  document.getElementById('c-info-nom').textContent = p ? p.nom : '—';
+  document.getElementById('c-info-prenom').textContent = p ? p.prenom : '—';
+  document.getElementById('c-info-age').textContent = p ? calcAge(p.ddn) : '—';
+  document.getElementById('c-info-sexe').textContent = p ? (p.sexe||'—') : '—';
+}
+
+function addTraitement(val) {
+  const list = document.getElementById('c-traitements-list');
+  const row = document.createElement('div');
+  row.className = 'trt-row';
+  row.style.cssText = 'display:flex;gap:0.5rem;margin-bottom:0.4rem;';
+  row.innerHTML = `
+    <input type="text" class="trt-input" value="${val||''}" placeholder="Médicament, posologie..." style="flex:1;padding:0.45rem 0.7rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:0.87rem;font-family:inherit;outline:none;"/>
+    <button onclick="this.parentElement.remove()" style="padding:0.4rem 0.8rem;background:var(--danger);color:#fff;border:none;border-radius:var(--radius);cursor:pointer;font-size:1rem;">✕</button>`;
+  list.appendChild(row);
+}
+
+function getTraitements() {
+  return [...document.querySelectorAll('.trt-input')].map(i => i.value).filter(v => v.trim());
+}
+
+function setTraitements(arr) {
+  const list = document.getElementById('c-traitements-list');
+  // keep first row, clear extra
+  const rows = list.querySelectorAll('.trt-row');
+  rows.forEach((r,i) => { if(i>0) r.remove(); });
+  const first = list.querySelector('.trt-input');
+  if (first) first.value = arr[0]||'';
+  for (let i=1;i<arr.length;i++) addTraitement(arr[i]);
+}
+
+const C_FIELDS = [
+  'hta','diabete','tabac','obesite','imc','stress','heredite',
+  'ant-perso','ant-fam',
+  'examen-gen','coloration','hydratation','temperature','etat-gen','dyspnee',
+  'taux','palpitations','precordialgie','lipothymie','paroxystique',
+  'bras-droit','bras-gauche','souffle-vasc','orthostatisme','pouls-periph','oedeme',
+  'rhj','hpm','abdo-autre',
+  'rsr','ecg-freq','auriculogramme','trouble-cond','hypertrophie','depolarisation','qt-calc','qt-corr','ecg-autre',
+  'souffle-card','galop','frottement',
+  'murmure','crepitant','sibilant','pulm-autre',
+  'echogenicite','dtd','dts','cinetique','valvulopathie','og-diam','og-vol','ao','vd','it','paps','echo-autre',
+  'glycemie','hba1c','uree','creatinine','clairance','ionogramme','ldl','hdl','triglycerides','proteinurie','microalb',
+  'fns','vs','crp','tgo','tgp','albumine','tp','inr','bio-remarque'
+];
+
+async function renderConsults() {
+  const consults = await dbGetAll('consultations');
+  const patients = await dbGetAll('patients');
+  const patMap = {};
+  patients.forEach(p => patMap[p.id] = p);
+  const tbody = document.getElementById('consult-tbody');
+  const empty = document.getElementById('consult-empty');
+  if (consults.length === 0) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  const sorted = [...consults].sort((a,b) => b.date.localeCompare(a.date));
+  tbody.innerHTML = sorted.map((c, i) => {
+    const pat = patMap[c.patientId];
+    return `<tr>
+      <td>${i+1}</td>
+      <td><strong>${pat ? pat.nom+' '+pat.prenom : '—'}</strong></td>
+      <td>${fmtDate(c.date)}</td>
+      <td>${c.motif||'—'}</td>
+      <td>${c.brasDroit||c.brasGauche ? (c.brasDroit||'—')+' / '+(c.brasGauche||'—') : '—'}</td>
+      <td>${c.ecgFreq ? c.ecgFreq+' bpm' : '—'}</td>
+      <td>${c.hta||'—'}</td>
+      <td style="max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${(c.traitements||[]).join(', ')||'—'}</td>
+      <td>
+        <button class="action-btn edit" onclick="openConsultModal(${c.id})">✏</button>
+        <button class="action-btn del" onclick="deleteConsult(${c.id})" style="margin-left:4px;">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function openConsultModal(id) {
+  editingConsultId = id || null;
+  cachedPatients = await dbGetAll('patients');
+  const sel = document.getElementById('c-patient');
+  sel.innerHTML = '<option value="">-- Sélectionner un patient --</option>';
+  cachedPatients.forEach(p => sel.innerHTML += `<option value="${p.id}">${p.nom} ${p.prenom}</option>`);
+  // reset
+  C_FIELDS.forEach(f => { const el = document.getElementById('c-'+f); if(el) el.value = ''; });
+  setTraitements([]);
+  document.getElementById('c-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('c-motif').value = '';
+  document.getElementById('c-info-nom').textContent = '—';
+  document.getElementById('c-info-prenom').textContent = '—';
+  document.getElementById('c-info-age').textContent = '—';
+  document.getElementById('c-info-sexe').textContent = '—';
+  document.getElementById('modal-consult-title').textContent = id ? 'Modifier la consultation' : 'Nouvelle Consultation';
+  showCTab(1);
+
+  if (id) {
+    const c = await dbGet('consultations', id);
+    if (c) {
+      sel.value = c.patientId||'';
+      onPatientSelect();
+      document.getElementById('c-date').value = c.date||'';
+      document.getElementById('c-motif').value = c.motif||'';
+      C_FIELDS.forEach(f => {
+        const key = f.replace(/-([a-z])/g, (_,l) => l.toUpperCase());
+        const el = document.getElementById('c-'+f);
+        if (el && c[key] !== undefined) el.value = c[key];
+      });
+      setTraitements(c.traitements||[]);
+    }
+  }
+  document.getElementById('modal-consult').classList.remove('hidden');
+}
+
+async function saveConsult() {
+  const patientId = parseInt(document.getElementById('c-patient').value);
+  const date = document.getElementById('c-date').value;
+  if (!patientId) { showToast('Veuillez sélectionner un patient', 'error'); return; }
+  if (!date) { showToast('La date est obligatoire', 'error'); return; }
+  const obj = { patientId, date, motif: document.getElementById('c-motif').value, traitements: getTraitements() };
+  C_FIELDS.forEach(f => {
+    const key = f.replace(/-([a-z])/g, (_,l) => l.toUpperCase());
+    const el = document.getElementById('c-'+f);
+    if (el) obj[key] = el.value;
+  });
+  obj.updatedAt = new Date().toISOString();
+  if (editingConsultId) { obj.id = editingConsultId; await dbPut('consultations', obj); showToast('Consultation modifiée ✔', 'success'); }
+  else { obj.createdAt = new Date().toISOString(); await dbAdd('consultations', obj); showToast('Consultation ajoutée ✔', 'success'); }
+  closeModal('modal-consult');
+  renderConsults();
+  updateDashboard();
+}
+
+async function deleteConsult(id) {
+  if (!confirm('Supprimer cette consultation ?')) return;
+  await dbDelete('consultations', id);
+  showToast('Consultation supprimée', 'error');
+  renderConsults();
+  updateDashboard();
+}
+
+// ============================
+// RENDEZ-VOUS
+// ============================
+let editingRdvId = null;
+
+async function renderRdv() {
+  const rdvs = await dbGetAll('rendezvous');
+  const patients = await dbGetAll('patients');
+  const patMap = {};
+  patients.forEach(p => patMap[p.id] = p);
+  const tbody = document.getElementById('rdv-tbody');
+  const empty = document.getElementById('rdv-empty');
+  if (rdvs.length === 0) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  const sorted = [...rdvs].sort((a,b) => (a.date+a.heure).localeCompare(b.date+b.heure));
+  tbody.innerHTML = sorted.map((r, i) => {
+    const pat = patMap[r.patientId];
+    const sc = r.statut === 'Confirmé' ? 'confirmed' : r.statut === 'Annulé' ? 'cancelled' : 'pending';
+    return `<tr>
+      <td>${i+1}</td>
+      <td><strong>${pat ? pat.nom+' '+pat.prenom : '—'}</strong></td>
+      <td>${fmtDate(r.date)}</td>
+      <td>${r.heure||'—'}</td>
+      <td>${r.motif||'—'}</td>
+      <td><span class="rdv-badge ${sc}">${r.statut}</span></td>
+      <td>
+        <button class="action-btn edit" onclick="openRdvModal(${r.id})">✏</button>
+        <button class="action-btn del" onclick="deleteRdv(${r.id})" style="margin-left:4px;">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function openRdvModal(id) {
+  editingRdvId = id || null;
+  const patients = await dbGetAll('patients');
+  const sel = document.getElementById('r-patient');
+  sel.innerHTML = '<option value="">-- Sélectionner un patient --</option>';
+  patients.forEach(p => sel.innerHTML += `<option value="${p.id}">${p.nom} ${p.prenom}</option>`);
+  ['patient','date','heure','motif','statut'].forEach(f => {
+    const el = document.getElementById('r-'+f);
+    if (el) el.value = '';
+  });
+  document.getElementById('r-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('r-statut').value = 'Confirmé';
+  document.getElementById('modal-rdv-title').textContent = id ? 'Modifier le rendez-vous' : 'Nouveau Rendez-vous';
+  if (id) {
+    const r = await dbGet('rendezvous', id);
+    if (r) {
+      document.getElementById('r-patient').value = r.patientId||'';
+      document.getElementById('r-date').value = r.date||'';
+      document.getElementById('r-heure').value = r.heure||'';
+      document.getElementById('r-motif').value = r.motif||'';
+      document.getElementById('r-statut').value = r.statut||'Confirmé';
+    }
+  }
+  document.getElementById('modal-rdv').classList.remove('hidden');
+}
+
+async function saveRdv() {
+  const patientId = parseInt(document.getElementById('r-patient').value);
+  const date = document.getElementById('r-date').value;
+  const heure = document.getElementById('r-heure').value;
+  if (!patientId) { showToast('Veuillez sélectionner un patient', 'error'); return; }
+  if (!date) { showToast('La date est obligatoire', 'error'); return; }
+  const obj = {
+    patientId, date, heure,
+    motif: document.getElementById('r-motif').value,
+    statut: document.getElementById('r-statut').value,
+    updatedAt: new Date().toISOString()
+  };
+  if (editingRdvId) { obj.id = editingRdvId; await dbPut('rendezvous', obj); showToast('Rendez-vous modifié ✔', 'success'); }
+  else { obj.createdAt = new Date().toISOString(); await dbAdd('rendezvous', obj); showToast('Rendez-vous ajouté ✔', 'success'); }
+  closeModal('modal-rdv');
+  renderRdv();
+  updateDashboard();
+}
+
+async function deleteRdv(id) {
+  if (!confirm('Supprimer ce rendez-vous ?')) return;
+  await dbDelete('rendezvous', id);
+  showToast('Rendez-vous supprimé', 'error');
+  renderRdv();
+  updateDashboard();
+}
+
+// ============================
+// SAUVEGARDE
+// ============================
+async function exportData() {
+  const patients = await dbGetAll('patients');
+  const consults = await dbGetAll('consultations');
+  const rdvs = await dbGetAll('rendezvous');
+  const data = { exportedAt: new Date().toISOString(), patients, consultations: consults, rendezvous: rdvs };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'cabinet_cardio_' + new Date().toISOString().split('T')[0] + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Export réussi ✔', 'success');
+}
+
+async function importData() {
+  const file = document.getElementById('import-file').files[0];
+  if (!file) { showToast('Sélectionnez un fichier JSON', 'error'); return; }
+  if (!confirm('ATTENTION : Cette opération remplacera TOUTES les données actuelles. Continuer ?')) return;
+  const text = await file.text();
+  try {
+    const data = JSON.parse(text);
+    await dbClear('patients');
+    await dbClear('consultations');
+    await dbClear('rendezvous');
+    for (const p of (data.patients||[])) { const { id, ...rest } = p; await dbAdd('patients', p); }
+    for (const c of (data.consultations||[])) { await dbAdd('consultations', c); }
+    for (const r of (data.rendezvous||[])) { await dbAdd('rendezvous', r); }
+    showToast('Import réussi ✔', 'success');
+    updateDashboard();
+  } catch(e) { showToast('Fichier JSON invalide', 'error'); }
+}
+
+async function clearAllData() {
+  if (!confirm('SUPPRIMER TOUTES LES DONNÉES ? Cette action est irréversible !')) return;
+  if (!confirm('Dernière confirmation : supprimer toutes les données ?')) return;
+  await dbClear('patients');
+  await dbClear('consultations');
+  await dbClear('rendezvous');
+  showToast('Toutes les données ont été supprimées', 'error');
+  updateDashboard();
+}
+
+// ============================
+// MODAL HELPERS
+// ============================
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('modal-overlay')) {
+    e.target.classList.add('hidden');
+  }
+});
+
+// ============================
+// ORDONNANCE
+// ============================
+let _ordoPatient = null;
+let _ordoLineCount = 0;
+
+async function openOrdonnance(patientId) {
+  _ordoPatient = await dbGet('patients', patientId);
+  if (!_ordoPatient) return;
+  document.getElementById('op-nom').textContent = _ordoPatient.nom + ' ' + _ordoPatient.prenom;
+  document.getElementById('op-age').textContent = calcAge(_ordoPatient.ddn);
+  document.getElementById('op-sexe').textContent = _ordoPatient.sexe||'—';
+  document.getElementById('ordo-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('ordo-diagnostic').value = '';
+  document.getElementById('ordo-examens').value = '';
+  document.getElementById('ordo-conseils').value = '';
+  document.getElementById('ordo-rdv').value = '';
+  document.getElementById('ordo-duree').value = '';
+  document.getElementById('ordo-nonsub').value = '';
+  _ordoLineCount = 0;
+  document.getElementById('ordo-meds-list').innerHTML = '';
+  addOrdoLine(); addOrdoLine(); // start with 2 lines
+  document.getElementById('modal-ordo').classList.remove('hidden');
+}
+
+function addOrdoLine(val, posologie, duree) {
+  _ordoLineCount++;
+  const n = _ordoLineCount;
+  const list = document.getElementById('ordo-meds-list');
+  const row = document.createElement('div');
+  row.className = 'ordo-line';
+  row.id = 'ordo-line-' + n;
+  row.innerHTML = `
+    <div class="ordo-num">${n}</div>
+    <input type="text" placeholder="Nom du médicament / forme / dosage" value="${val||''}"/>
+    <input type="text" placeholder="Posologie" style="max-width:160px;" value="${posologie||''}"/>
+    <input type="text" placeholder="Durée" style="max-width:100px;" value="${duree||''}"/>
+    <button class="btn-del-ordo" onclick="document.getElementById('ordo-line-${n}').remove()">✕</button>`;
+  list.appendChild(row);
+}
+
+function getOrdoMeds() {
+  const rows = document.querySelectorAll('#ordo-meds-list .ordo-line');
+  const meds = [];
+  rows.forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    const med = inputs[0].value.trim();
+    if (med) meds.push({ med, posologie: inputs[1].value, duree: inputs[2].value });
+  });
+  return meds;
+}
+
+function buildOrdoHTML(p, meds, date, diagnostic, examens, conseils, rdv, dureeTraitement, nonSub) {
+  const medsHtml = meds.length === 0 ? '<tr><td colspan="4" style="padding:8px;color:#888;text-align:center;">—</td></tr>' :
+    meds.map((m, i) => `
+      <tr style="${i%2===0?'background:#f8fafc;':''}">
+        <td style="padding:8px 10px;border:1px solid #d8d8d4;font-weight:600;color:#2c3e50;text-align:center;width:36px;">${i+1}</td>
+        <td style="padding:8px 10px;border:1px solid #d8d8d4;font-weight:600;">${m.med}</td>
+        <td style="padding:8px 10px;border:1px solid #d8d8d4;color:#444;">${m.posologie||'—'}</td>
+        <td style="padding:8px 10px;border:1px solid #d8d8d4;color:#444;white-space:nowrap;">${m.duree||'—'}</td>
+      </tr>`).join('');
+  return `
+    <div style="font-family:'Source Sans 3',Georgia,serif;color:#1a1a1a;max-width:760px;margin:0 auto;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #2c3e50;padding-bottom:12px;margin-bottom:16px;">
+        <div>
+          <div style="font-size:1.5rem;font-weight:700;color:#2c3e50;letter-spacing:0.02em;">Dr Chakroune Fycele</div>
+          <div style="font-size:1rem;color:#c0392b;font-weight:600;">Médecin Cardiologue</div>
+          <div style="font-size:0.82rem;color:#666;margin-top:4px;">Cabinet Médical Cardio</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:2.2rem;color:#c0392b;font-weight:700;">✚</div>
+          <div style="font-size:0.82rem;color:#888;">Date : ${fmtDate(date)}</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-bottom:14px;">
+        <div style="display:inline-block;background:#2c3e50;color:#fff;padding:6px 32px;border-radius:20px;font-size:1rem;font-weight:700;letter-spacing:0.06em;">ORDONNANCE MÉDICALE</div>
+      </div>
+      <div style="background:#eef2f7;border:1px solid #c8d6e5;border-radius:8px;padding:10px 16px;margin-bottom:14px;">
+        <table style="width:100%;font-size:0.88rem;">
+          <tr>
+            <td style="padding:3px 8px;font-weight:700;color:#555;width:130px;">Patient :</td>
+            <td style="padding:3px 8px;font-weight:700;font-size:1rem;">${p.nom.toUpperCase()} ${p.prenom}</td>
+            <td style="padding:3px 8px;font-weight:700;color:#555;width:80px;">Âge :</td>
+            <td style="padding:3px 8px;color:#c0392b;font-weight:700;">${calcAge(p.ddn)}</td>
+            <td style="padding:3px 8px;font-weight:700;color:#555;width:60px;">Sexe :</td>
+            <td style="padding:3px 8px;">${p.sexe||'—'}</td>
+          </tr>
+          ${diagnostic ? `<tr><td style="padding:3px 8px;font-weight:700;color:#555;">Diagnostic :</td><td colspan="5" style="padding:3px 8px;font-style:italic;">${diagnostic}</td></tr>` : ''}
+          ${nonSub === 'Oui' ? `<tr><td style="padding:3px 8px;font-weight:700;color:#555;">Non substituable :</td><td colspan="5" style="padding:3px 8px;font-weight:700;color:#c0392b;">✔ Non substituable</td></tr>` : ''}
+        </table>
+      </div>
+      <div style="margin-bottom:14px;">
+        <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#2c3e50;margin-bottom:6px;">Prescription :</div>
+        <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+          <thead><tr style="background:#2c3e50;color:#fff;">
+            <th style="padding:7px 10px;text-align:center;width:36px;">#</th>
+            <th style="padding:7px 10px;text-align:left;">Médicament / Forme / Dosage</th>
+            <th style="padding:7px 10px;text-align:left;">Posologie</th>
+            <th style="padding:7px 10px;text-align:left;">Durée</th>
+          </tr></thead>
+          <tbody>${medsHtml}</tbody>
+        </table>
+      </div>
+      ${examens ? `<div style="margin-bottom:12px;padding:10px 14px;border:1px solid #d8d8d4;border-radius:6px;background:#fffdf0;font-size:0.87rem;"><strong style="color:#2c3e50;">Examens complémentaires :</strong><br/>${examens}</div>` : ''}
+      ${conseils ? `<div style="margin-bottom:12px;padding:10px 14px;border:1px solid #d8d8d4;border-radius:6px;background:#f0fff4;font-size:0.87rem;"><strong style="color:#27ae60;">Recommandations :</strong><br/>${conseils}</div>` : ''}
+      ${(rdv||dureeTraitement) ? `<div style="margin-bottom:12px;padding:8px 14px;border:1px solid #d8d8d4;border-radius:6px;font-size:0.85rem;">
+        ${rdv ? `<span style="margin-right:24px;">📅 <strong>Prochain RDV :</strong> ${rdv}</span>` : ''}
+        ${dureeTraitement ? `<span>⏱ <strong>Durée traitement :</strong> ${dureeTraitement}</span>` : ''}
+      </div>` : ''}
+      <div style="margin-top:32px;display:flex;justify-content:flex-end;">
+        <div style="text-align:center;min-width:200px;">
+          <div style="border-top:1px solid #2c3e50;padding-top:8px;margin-top:60px;">
+            <div style="font-weight:700;font-size:0.9rem;">Dr Chakroune Fycele</div>
+            <div style="font-size:0.78rem;color:#888;">Signature et cachet</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:24px;border-top:1px solid #d8d8d4;padding-top:8px;text-align:center;font-size:0.75rem;color:#aaa;">
+        Cabinet Médical Cardio — Dr Chakroune Fycele — Cardiologue
+      </div>
+    </div>`;
+}
+
+function collectOrdoFields() {
+  const date = document.getElementById('ordo-date').value;
+  const diagnostic = document.getElementById('ordo-diagnostic').value;
+  const examens = document.getElementById('ordo-examens').value;
+  const conseils = document.getElementById('ordo-conseils').value;
+  const rdv = document.getElementById('ordo-rdv').value;
+  const dureeTraitement = document.getElementById('ordo-duree').value;
+  const nonSub = document.getElementById('ordo-nonsub').value;
+  const meds = getOrdoMeds();
+  return { date, diagnostic, examens, conseils, rdv, dureeTraitement, nonSub, meds };
+}
+
+async function saveOrdonnance() {
+  if (!_ordoPatient) return;
+  const f = collectOrdoFields();
+  if (!f.date) { showToast('La date est obligatoire', 'error'); return; }
+  if (f.meds.length === 0) { showToast('Ajoutez au moins un médicament', 'error'); return; }
+  const obj = { patientId: _ordoPatient.id, ...f, createdAt: new Date().toISOString() };
+  await dbAdd('ordonnances', obj);
+  showToast('Ordonnance enregistrée ✔', 'success');
+  closeModal('modal-ordo');
+  if (document.getElementById('page-ordonnances').classList.contains('active')) renderOrdoHistory();
+}
+
+async function saveAndPrintOrdonnance() {
+  if (!_ordoPatient) return;
+  const f = collectOrdoFields();
+  if (!f.date) { showToast('La date est obligatoire', 'error'); return; }
+  if (f.meds.length === 0) { showToast('Ajoutez au moins un médicament', 'error'); return; }
+  const obj = { patientId: _ordoPatient.id, ...f, createdAt: new Date().toISOString() };
+  await dbAdd('ordonnances', obj);
+  showToast('Ordonnance enregistrée ✔', 'success');
+  if (document.getElementById('page-ordonnances').classList.contains('active')) renderOrdoHistory();
+  printOrdonnanceData(_ordoPatient, f.meds, f.date, f.diagnostic, f.examens, f.conseils, f.rdv, f.dureeTraitement, f.nonSub);
+  closeModal('modal-ordo');
+}
+
+function printOrdonnance() {
+  if (!_ordoPatient) return;
+  const f = collectOrdoFields();
+  printOrdonnanceData(_ordoPatient, f.meds, f.date, f.diagnostic, f.examens, f.conseils, f.rdv, f.dureeTraitement, f.nonSub);
+}
+
+function printOrdonnanceData(p, meds, date, diagnostic, examens, conseils, rdv, dureeTraitement, nonSub) {
+  const zone = document.getElementById('print-zone');
+  zone.innerHTML = buildOrdoHTML(p, meds, date, diagnostic, examens, conseils, rdv, dureeTraitement, nonSub);
+  zone.style.display = 'block';
+  setTimeout(() => { window.print(); setTimeout(() => { zone.style.display='none'; zone.innerHTML=''; }, 600); }, 200);
+}
+
+async function reprintOrdonnance(id) {
+  const o = await dbGet('ordonnances', id);
+  if (!o) return;
+  const p = await dbGet('patients', o.patientId);
+  if (!p) return;
+  printOrdonnanceData(p, o.meds||[], o.date, o.diagnostic, o.examens, o.conseils, o.rdv, o.dureeTraitement, o.nonSub);
+}
+
+async function deleteOrdonnance(id) {
+  if (!confirm('Supprimer cette ordonnance ?')) return;
+  await dbDelete('ordonnances', id);
+  showToast('Ordonnance supprimée', 'error');
+  renderOrdoHistory();
+}
+
+async function openOrdonnanceFromPage() {
+  const sel = document.getElementById('ordo-filter-pat');
+  const pid = parseInt(sel.value);
+  if (pid) openOrdonnance(pid);
+  else {
+    const patients = await dbGetAll('patients');
+    if (patients.length === 0) { showToast('Aucun patient enregistré', 'error'); return; }
+    openOrdonnance(patients[0].id);
+  }
+}
+
+async function renderOrdoHistory() {
+  const ordos = await dbGetAll('ordonnances');
+  const patients = await dbGetAll('patients');
+  const patMap = {};
+  patients.forEach(p => patMap[p.id] = p);
+
+  // populate filter select
+  const sel = document.getElementById('ordo-filter-pat');
+  const selVal = sel.value;
+  sel.innerHTML = '<option value="">Tous les patients</option>';
+  patients.sort((a,b) => (a.nom+a.prenom).localeCompare(b.nom+b.prenom))
+    .forEach(p => sel.innerHTML += `<option value="${p.id}">${p.nom} ${p.prenom}</option>`);
+  sel.value = selVal;
+
+  const filterPid = parseInt(sel.value) || 0;
+  const filtered = filterPid ? ordos.filter(o => o.patientId === filterPid) : ordos;
+  const sorted = [...filtered].sort((a,b) => (b.date||'').localeCompare(a.date||''));
+
+  const tbody = document.getElementById('ordo-history-tbody');
+  const empty = document.getElementById('ordo-history-empty');
+  if (sorted.length === 0) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  tbody.innerHTML = sorted.map((o, i) => {
+    const p = patMap[o.patientId];
+    return `<tr>
+      <td>${i+1}</td>
+      <td><strong>${p ? p.nom+' '+p.prenom : '—'}</strong></td>
+      <td>${p ? calcAge(p.ddn) : '—'}</td>
+      <td>${fmtDate(o.date)}</td>
+      <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${o.diagnostic||'—'}</td>
+      <td style="text-align:center;"><span style="background:#d5f5e3;color:#1e8449;padding:2px 10px;border-radius:20px;font-size:0.8rem;font-weight:600;">${(o.meds||[]).length} méd.</span></td>
+      <td>${o.rdv||'—'}</td>
+      <td>
+        <button class="action-btn" style="background:#eaf2fb;color:#1a5276;margin-right:3px;" onclick="reprintOrdonnance(${o.id})">🖨 Réimprimer</button>
+        <button class="action-btn del" onclick="deleteOrdonnance(${o.id})">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function filterOrdoHistory() { renderOrdoHistory(); }
+
+
+// ============================
+// TOAST
+// ============================
+function showToast(msg, type) {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast ' + (type||'');
+  t.innerHTML = (type==='success'?'✔ ':type==='error'?'✖ ':'') + msg;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+// ============================
+// SPLASH + VOICE
+// ============================
+window.addEventListener('load', async () => {
+  await initDB();
+  // Register SW for offline
+  if ('serviceWorker' in navigator) {
+    const swCode = `
+const CACHE='cardio-v1';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([location.href])));self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(resp=>{const clone=resp.clone();caches.open(CACHE).then(c=>c.put(e.request,clone));return resp;}).catch(()=>caches.match(e.request))));});
+    `;
+    const blob = new Blob([swCode], {type:'application/javascript'});
+    const swUrl = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(swUrl).catch(()=>{});
+  }
+  // Splash voice
+  setTimeout(() => {
+    if (window.speechSynthesis) {
+      const u = new SpeechSynthesisUtterance('Bienvenue au Cabinet Médical Cardio du Docteur Chakroune Fycele');
+      u.lang = 'fr-FR'; u.rate = 0.9; u.pitch = 1;
+      speechSynthesis.speak(u);
+    }
+  }, 400);
+  // Fade splash after 3s
+  setTimeout(() => {
+    const splash = document.getElementById('splash');
+    splash.classList.add('fade-out');
+    setTimeout(() => splash.style.display = 'none', 900);
+  }, 3000);
+});
+</script>
+</body>
+</html>
